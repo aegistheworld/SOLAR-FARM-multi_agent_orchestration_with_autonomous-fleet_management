@@ -1,0 +1,2 @@
+# SOLAR-FARM-multi_agent_orchestration_with_autonomous-fleet_management
+One solar block runs fully in simulation. Thermal, RGB, LiDAR, inverter and weather data feed perception, which updates a world model and an agent. The agent either does software work—work orders, shutdown flags, alerts—or sends a rover to brush dust or trip a disconnect. Everything flows back to the world model. Same agent, same tools, one toggle.
