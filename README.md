@@ -1,4 +1,4 @@
-# Solar project (multi-agent orchestration & autonomous fleet management)
+# Solar Farm (multi-agent orchestration & autonomous fleet management)
 
 ## What we are actually doing right now (simulation, one solar block)
 
