@@ -10,7 +10,7 @@
 
 # --- IMPORTS ------------------------------------------------
 # yaml     -> read spec, write registry (human-readable)
-# json     -> write baselines (data format) + hash + history
+# json     -> write baselines (data format) + hash + history§
 # hashlib  -> verify lock before building
 # sys      -> exit codes
 # pathlib  -> file paths
