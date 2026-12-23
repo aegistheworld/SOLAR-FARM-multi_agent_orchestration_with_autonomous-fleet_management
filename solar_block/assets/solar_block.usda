@@ -1,0 +1,1513 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    customLayerData = {
+        string site_id = "SOLAR-BLK-01"
+        string spec_version = "v0.1"
+        string spec_hash = "faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da"
+        string twin_version = "v0.1"
+        string generated_at = "2026-12-23T18:32:45.929992+00:00"
+    }
+)
+
+def Xform "World"
+{
+    def Xform "site_enu"
+    {
+        def Cube "Terrain"
+        {
+            double size = 1
+            double3 xformOp:translate = (20.000, 30.000, -0.05)
+            float3 xformOp:scale = (40.000, 60.000, 0.10)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Xform "Perimeter"
+        {
+            def Cube "Fence_SW"
+            {
+                double size = 1
+                double3 xformOp:translate = (8.500, 0.0, 1.200)
+                float3 xformOp:scale = (17.000, 0.1, 2.400)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "Fence_SE"
+            {
+                double size = 1
+                double3 xformOp:translate = (31.500, 0.0, 1.200)
+                float3 xformOp:scale = (17.000, 0.1, 2.400)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "Fence_North"
+            {
+                double size = 1
+                double3 xformOp:translate = (20.000, 60.000, 1.200)
+                float3 xformOp:scale = (40.000, 0.1, 2.400)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "Fence_East"
+            {
+                double size = 1
+                double3 xformOp:translate = (40.000, 30.000, 1.200)
+                float3 xformOp:scale = (0.1, 60.000, 2.400)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "Fence_West"
+            {
+                double size = 1
+                double3 xformOp:translate = (0.0, 30.000, 1.200)
+                float3 xformOp:scale = (0.1, 60.000, 2.400)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+        def Xform "CB-01"
+        (
+            customData = {
+                string entity_id = "CB-01"
+                string kind = "combiner_box"
+            }
+        )
+        {
+            double3 xformOp:translate = (36.000, 30.000, 0.000)
+            float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cube "CombinerCabinet"
+            {
+                double size = 1
+                double3 xformOp:translate = (0.0, 0.0, 0.9)
+                float3 xformOp:scale = (1.2, 0.8, 1.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Xform "DS-01"
+            (
+                customData = {
+                    string entity_id = "DS-01"
+                    string kind = "disconnect"
+                }
+            )
+            {
+                double3 xformOp:translate = (0.000, 0.000, 0.500)
+                float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                def Cube "DisconnectSwitch"
+                {
+                    double size = 1
+                    float3 xformOp:scale = (0.35, 0.25, 0.5)
+                }
+            }
+            def Xform "DS-02"
+            (
+                customData = {
+                    string entity_id = "DS-02"
+                    string kind = "disconnect"
+                }
+            )
+            {
+                double3 xformOp:translate = (0.800, 0.000, 0.500)
+                float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                def Cube "DisconnectSwitch"
+                {
+                    double size = 1
+                    float3 xformOp:scale = (0.35, 0.25, 0.5)
+                }
+            }
+            def Xform "SIREN-01"
+            (
+                customData = {
+                    string entity_id = "SIREN-01"
+                    string kind = "siren"
+                }
+            )
+            {
+                double3 xformOp:translate = (0.000, 0.000, 2.000)
+                float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                def Cylinder "SirenHorn"
+                {
+                    double radius = 0.18
+                    double height = 0.35
+                }
+            }
+        }
+        def Xform "DR-01"
+        (
+            customData = {
+                string entity_id = "DR-01"
+                string kind = "drone_base_link"
+            }
+        )
+        {
+            double3 xformOp:translate = (43.000, 62.000, 0.000)
+            float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cube "DroneDock"
+            {
+                double size = 1
+                double3 xformOp:translate = (0.0, 0.0, 0.2)
+                float3 xformOp:scale = (1.2, 1.2, 0.4)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "DroneBody"
+            {
+                double size = 1
+                double3 xformOp:translate = (0.0, 0.0, 0.55)
+                float3 xformOp:scale = (0.5, 0.5, 0.15)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+        def Xform "GATE-01"
+        (
+            customData = {
+                string entity_id = "GATE-01"
+                string kind = "gate"
+            }
+        )
+        {
+            double3 xformOp:translate = (20.000, 0.000, 0.000)
+            float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cube "GateBarrier"
+            {
+                double size = 1
+                double3 xformOp:translate = (0.0, 0.0, 0.5)
+                float3 xformOp:scale = (6.000, 0.2, 0.3)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+        def Xform "INV-01"
+        (
+            customData = {
+                string entity_id = "INV-01"
+                string kind = "inverter_station"
+            }
+        )
+        {
+            double3 xformOp:translate = (45.000, 30.000, 0.000)
+            float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cube "InverterStation"
+            {
+                double size = 1
+                double3 xformOp:translate = (0.0, 0.0, 1.1)
+                float3 xformOp:scale = (4.0, 2.5, 2.2)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+        def Xform "LIDAR-01"
+        (
+            customData = {
+                string entity_id = "LIDAR-01"
+                string kind = "lidar"
+            }
+        )
+        {
+            double3 xformOp:translate = (36.000, 30.000, 2.000)
+            float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+        def Xform "RADAR-01"
+        (
+            customData = {
+                string entity_id = "RADAR-01"
+                string kind = "radar"
+            }
+        )
+        {
+            double3 xformOp:translate = (20.000, -1.000, 2.000)
+            float3 xformOp:rotateXYZ = (0.000, 0.000, 90.000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+        def Xform "RGB-01"
+        (
+            customData = {
+                string entity_id = "RGB-01"
+                string kind = "rgb_camera"
+            }
+        )
+        {
+            double3 xformOp:translate = (0.000, 0.000, 6.000)
+            float3 xformOp:rotateXYZ = (0.000, 15.000, 56.310)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cylinder "Pole"
+            {
+                double radius = 0.08
+                double height = 6.000
+                double3 xformOp:translate = (0.0, 0.0, -3.000)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Cube "RGBCam"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.35, 0.25, 0.25)
+            }
+        }
+        def Xform "RGB-02"
+        (
+            customData = {
+                string entity_id = "RGB-02"
+                string kind = "rgb_camera"
+            }
+        )
+        {
+            double3 xformOp:translate = (20.000, 0.000, 6.000)
+            float3 xformOp:rotateXYZ = (0.000, 15.000, 90.000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cylinder "Pole"
+            {
+                double radius = 0.08
+                double height = 6.000
+                double3 xformOp:translate = (0.0, 0.0, -3.000)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Cube "RGBCam"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.35, 0.25, 0.25)
+            }
+        }
+        def Xform "RGB-03"
+        (
+            customData = {
+                string entity_id = "RGB-03"
+                string kind = "rgb_camera"
+            }
+        )
+        {
+            double3 xformOp:translate = (40.000, 0.000, 6.000)
+            float3 xformOp:rotateXYZ = (0.000, 15.000, 123.690)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cylinder "Pole"
+            {
+                double radius = 0.08
+                double height = 6.000
+                double3 xformOp:translate = (0.0, 0.0, -3.000)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Cube "RGBCam"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.35, 0.25, 0.25)
+            }
+        }
+        def Xform "RGB-04"
+        (
+            customData = {
+                string entity_id = "RGB-04"
+                string kind = "rgb_camera"
+            }
+        )
+        {
+            double3 xformOp:translate = (40.000, 60.000, 6.000)
+            float3 xformOp:rotateXYZ = (0.000, 15.000, -123.690)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cylinder "Pole"
+            {
+                double radius = 0.08
+                double height = 6.000
+                double3 xformOp:translate = (0.0, 0.0, -3.000)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Cube "RGBCam"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.35, 0.25, 0.25)
+            }
+        }
+        def Xform "RGB-05"
+        (
+            customData = {
+                string entity_id = "RGB-05"
+                string kind = "rgb_camera"
+            }
+        )
+        {
+            double3 xformOp:translate = (20.000, 60.000, 6.000)
+            float3 xformOp:rotateXYZ = (0.000, 15.000, -90.000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cylinder "Pole"
+            {
+                double radius = 0.08
+                double height = 6.000
+                double3 xformOp:translate = (0.0, 0.0, -3.000)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Cube "RGBCam"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.35, 0.25, 0.25)
+            }
+        }
+        def Xform "RGB-06"
+        (
+            customData = {
+                string entity_id = "RGB-06"
+                string kind = "rgb_camera"
+            }
+        )
+        {
+            double3 xformOp:translate = (0.000, 60.000, 6.000)
+            float3 xformOp:rotateXYZ = (0.000, 15.000, -56.310)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cylinder "Pole"
+            {
+                double radius = 0.08
+                double height = 6.000
+                double3 xformOp:translate = (0.0, 0.0, -3.000)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Cube "RGBCam"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.35, 0.25, 0.25)
+            }
+        }
+        def Xform "RV-01"
+        (
+            customData = {
+                string entity_id = "RV-01"
+                string kind = "rover_base_link"
+            }
+        )
+        {
+            double3 xformOp:translate = (-3.000, 3.000, 0.000)
+            float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cube "RoverChassis"
+            {
+                double size = 1
+                double3 xformOp:translate = (0.0, 0.0, 0.35)
+                float3 xformOp:scale = (1.2, 0.8, 0.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "BrushArm"
+            {
+                double size = 1
+                double3 xformOp:translate = (0.55, 0.0, 0.75)
+                float3 xformOp:scale = (0.35, 0.25, 0.6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+        def Xform "TH-01"
+        (
+            customData = {
+                string entity_id = "TH-01"
+                string kind = "thermal_camera"
+            }
+        )
+        {
+            double3 xformOp:translate = (0.000, 0.000, 6.000)
+            float3 xformOp:rotateXYZ = (0.000, 15.000, 56.310)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cylinder "Pole"
+            {
+                double radius = 0.08
+                double height = 6.000
+                double3 xformOp:translate = (0.0, 0.0, -3.000)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Cube "ThermalCam"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.35, 0.25, 0.25)
+            }
+        }
+        def Xform "TH-02"
+        (
+            customData = {
+                string entity_id = "TH-02"
+                string kind = "thermal_camera"
+            }
+        )
+        {
+            double3 xformOp:translate = (20.000, 0.000, 6.000)
+            float3 xformOp:rotateXYZ = (0.000, 15.000, 90.000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cylinder "Pole"
+            {
+                double radius = 0.08
+                double height = 6.000
+                double3 xformOp:translate = (0.0, 0.0, -3.000)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Cube "ThermalCam"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.35, 0.25, 0.25)
+            }
+        }
+        def Xform "TH-03"
+        (
+            customData = {
+                string entity_id = "TH-03"
+                string kind = "thermal_camera"
+            }
+        )
+        {
+            double3 xformOp:translate = (40.000, 0.000, 6.000)
+            float3 xformOp:rotateXYZ = (0.000, 15.000, 123.690)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cylinder "Pole"
+            {
+                double radius = 0.08
+                double height = 6.000
+                double3 xformOp:translate = (0.0, 0.0, -3.000)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Cube "ThermalCam"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.35, 0.25, 0.25)
+            }
+        }
+        def Xform "TH-04"
+        (
+            customData = {
+                string entity_id = "TH-04"
+                string kind = "thermal_camera"
+            }
+        )
+        {
+            double3 xformOp:translate = (40.000, 60.000, 6.000)
+            float3 xformOp:rotateXYZ = (0.000, 15.000, -123.690)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cylinder "Pole"
+            {
+                double radius = 0.08
+                double height = 6.000
+                double3 xformOp:translate = (0.0, 0.0, -3.000)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Cube "ThermalCam"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.35, 0.25, 0.25)
+            }
+        }
+        def Xform "TH-05"
+        (
+            customData = {
+                string entity_id = "TH-05"
+                string kind = "thermal_camera"
+            }
+        )
+        {
+            double3 xformOp:translate = (20.000, 60.000, 6.000)
+            float3 xformOp:rotateXYZ = (0.000, 15.000, -90.000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cylinder "Pole"
+            {
+                double radius = 0.08
+                double height = 6.000
+                double3 xformOp:translate = (0.0, 0.0, -3.000)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Cube "ThermalCam"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.35, 0.25, 0.25)
+            }
+        }
+        def Xform "TH-06"
+        (
+            customData = {
+                string entity_id = "TH-06"
+                string kind = "thermal_camera"
+            }
+        )
+        {
+            double3 xformOp:translate = (0.000, 60.000, 6.000)
+            float3 xformOp:rotateXYZ = (0.000, 15.000, -56.310)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Cylinder "Pole"
+            {
+                double radius = 0.08
+                double height = 6.000
+                double3 xformOp:translate = (0.0, 0.0, -3.000)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Cube "ThermalCam"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.35, 0.25, 0.25)
+            }
+        }
+        def Xform "WL-01"
+        (
+            customData = {
+                string entity_id = "WL-01"
+                string kind = "warning_light"
+            }
+        )
+        {
+            double3 xformOp:translate = (20.000, 0.000, 2.000)
+            float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Sphere "Beacon"
+            {
+                double radius = 0.15
+            }
+        }
+        def Xform "WL-02"
+        (
+            customData = {
+                string entity_id = "WL-02"
+                string kind = "warning_light"
+            }
+        )
+        {
+            double3 xformOp:translate = (36.000, 30.000, 2.000)
+            float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Sphere "Beacon"
+            {
+                double radius = 0.15
+            }
+        }
+        def Xform "WX-01"
+        (
+            customData = {
+                string entity_id = "WX-01"
+                string kind = "weather"
+            }
+        )
+        {
+            double3 xformOp:translate = (38.000, 58.000, 3.000)
+            float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+        def Xform "block_origin"
+        (
+            customData = {
+                string entity_id = "block_origin"
+                string kind = "block"
+            }
+        )
+        {
+            double3 xformOp:translate = (20.000, 30.000, 0.000)
+            float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            def Xform "array_origin"
+            (
+                customData = {
+                    string entity_id = "array_origin"
+                    string kind = "array"
+                }
+            )
+            {
+                double3 xformOp:translate = (-14.000, -26.000, 0.000)
+                float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                def Xform "R-01"
+                (
+                    customData = {
+                        string entity_id = "R-01"
+                        string kind = "row"
+                    }
+                )
+                {
+                    double3 xformOp:translate = (0.000, 0.000, 0.000)
+                    float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                    def Xform "P-0001"
+                    (
+                        customData = {
+                            string entity_id = "P-0001"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (0.000, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0002"
+                    (
+                        customData = {
+                            string entity_id = "P-0002"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (2.280, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0003"
+                    (
+                        customData = {
+                            string entity_id = "P-0003"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (4.560, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0004"
+                    (
+                        customData = {
+                            string entity_id = "P-0004"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (6.840, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0005"
+                    (
+                        customData = {
+                            string entity_id = "P-0005"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (9.120, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                }
+                def Xform "R-02"
+                (
+                    customData = {
+                        string entity_id = "R-02"
+                        string kind = "row"
+                    }
+                )
+                {
+                    double3 xformOp:translate = (0.000, 6.000, 0.000)
+                    float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                    def Xform "P-0006"
+                    (
+                        customData = {
+                            string entity_id = "P-0006"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (0.000, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0007"
+                    (
+                        customData = {
+                            string entity_id = "P-0007"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (2.280, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0008"
+                    (
+                        customData = {
+                            string entity_id = "P-0008"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (4.560, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0009"
+                    (
+                        customData = {
+                            string entity_id = "P-0009"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (6.840, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0010"
+                    (
+                        customData = {
+                            string entity_id = "P-0010"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (9.120, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                }
+                def Xform "R-03"
+                (
+                    customData = {
+                        string entity_id = "R-03"
+                        string kind = "row"
+                    }
+                )
+                {
+                    double3 xformOp:translate = (0.000, 12.000, 0.000)
+                    float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                    def Xform "P-0011"
+                    (
+                        customData = {
+                            string entity_id = "P-0011"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (0.000, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0012"
+                    (
+                        customData = {
+                            string entity_id = "P-0012"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (2.280, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0013"
+                    (
+                        customData = {
+                            string entity_id = "P-0013"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (4.560, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0014"
+                    (
+                        customData = {
+                            string entity_id = "P-0014"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (6.840, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0015"
+                    (
+                        customData = {
+                            string entity_id = "P-0015"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (9.120, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                }
+                def Xform "R-04"
+                (
+                    customData = {
+                        string entity_id = "R-04"
+                        string kind = "row"
+                    }
+                )
+                {
+                    double3 xformOp:translate = (0.000, 18.000, 0.000)
+                    float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                    def Xform "P-0016"
+                    (
+                        customData = {
+                            string entity_id = "P-0016"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (0.000, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0017"
+                    (
+                        customData = {
+                            string entity_id = "P-0017"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (2.280, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0018"
+                    (
+                        customData = {
+                            string entity_id = "P-0018"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (4.560, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0019"
+                    (
+                        customData = {
+                            string entity_id = "P-0019"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (6.840, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0020"
+                    (
+                        customData = {
+                            string entity_id = "P-0020"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (9.120, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                }
+                def Xform "R-05"
+                (
+                    customData = {
+                        string entity_id = "R-05"
+                        string kind = "row"
+                    }
+                )
+                {
+                    double3 xformOp:translate = (0.000, 24.000, 0.000)
+                    float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                    def Xform "P-0021"
+                    (
+                        customData = {
+                            string entity_id = "P-0021"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (0.000, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0022"
+                    (
+                        customData = {
+                            string entity_id = "P-0022"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (2.280, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0023"
+                    (
+                        customData = {
+                            string entity_id = "P-0023"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (4.560, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0024"
+                    (
+                        customData = {
+                            string entity_id = "P-0024"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (6.840, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0025"
+                    (
+                        customData = {
+                            string entity_id = "P-0025"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (9.120, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                }
+                def Xform "R-06"
+                (
+                    customData = {
+                        string entity_id = "R-06"
+                        string kind = "row"
+                    }
+                )
+                {
+                    double3 xformOp:translate = (0.000, 30.000, 0.000)
+                    float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                    def Xform "P-0026"
+                    (
+                        customData = {
+                            string entity_id = "P-0026"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (0.000, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0027"
+                    (
+                        customData = {
+                            string entity_id = "P-0027"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (2.280, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0028"
+                    (
+                        customData = {
+                            string entity_id = "P-0028"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (4.560, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0029"
+                    (
+                        customData = {
+                            string entity_id = "P-0029"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (6.840, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0030"
+                    (
+                        customData = {
+                            string entity_id = "P-0030"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (9.120, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                }
+                def Xform "R-07"
+                (
+                    customData = {
+                        string entity_id = "R-07"
+                        string kind = "row"
+                    }
+                )
+                {
+                    double3 xformOp:translate = (0.000, 36.000, 0.000)
+                    float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                    def Xform "P-0031"
+                    (
+                        customData = {
+                            string entity_id = "P-0031"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (0.000, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0032"
+                    (
+                        customData = {
+                            string entity_id = "P-0032"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (2.280, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0033"
+                    (
+                        customData = {
+                            string entity_id = "P-0033"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (4.560, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0034"
+                    (
+                        customData = {
+                            string entity_id = "P-0034"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (6.840, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0035"
+                    (
+                        customData = {
+                            string entity_id = "P-0035"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (9.120, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                }
+                def Xform "R-08"
+                (
+                    customData = {
+                        string entity_id = "R-08"
+                        string kind = "row"
+                    }
+                )
+                {
+                    double3 xformOp:translate = (0.000, 42.000, 0.000)
+                    float3 xformOp:rotateXYZ = (0.000, 0.000, 0.000)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                    def Xform "P-0036"
+                    (
+                        customData = {
+                            string entity_id = "P-0036"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (0.000, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0037"
+                    (
+                        customData = {
+                            string entity_id = "P-0037"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (2.280, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0038"
+                    (
+                        customData = {
+                            string entity_id = "P-0038"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (4.560, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0039"
+                    (
+                        customData = {
+                            string entity_id = "P-0039"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (6.840, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                    def Xform "P-0040"
+                    (
+                        customData = {
+                            string entity_id = "P-0040"
+                            string kind = "panel"
+                        }
+                    )
+                    {
+                        double3 xformOp:translate = (9.120, 0.000, 0.800)
+                        float3 xformOp:rotateXYZ = (25.000, 0.000, 0.000)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                        def Cube "PanelMesh"
+                        {
+                            double size = 1
+                            double3 xformOp:translate = (1.140, 0.565, 0.0)
+                            float3 xformOp:scale = (2.280, 1.130, 0.04)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+                    }
+                }
+            }
+        }
+        def Xform "Zones"
+        {
+            def Cube "zone_block"
+            {
+                double size = 1
+                double3 xformOp:translate = (20.000, 30.000, 0.200)
+                float3 xformOp:scale = (40.000, 60.000, 0.400)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "zone_array"
+            {
+                double size = 1
+                double3 xformOp:translate = (11.700, 25.000, 0.500)
+                float3 xformOp:scale = (13.400, 43.000, 1.000)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "zone_restricted"
+            {
+                double size = 1
+                double3 xformOp:translate = (36.000, 30.000, 1.000)
+                float3 xformOp:scale = (4.000, 4.000, 2.000)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "zone_no_fly"
+            {
+                double size = 1
+                double3 xformOp:translate = (38.500, 30.000, 5.000)
+                float3 xformOp:scale = (12.000, 12.000, 10.000)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "zone_rover_keepout"
+            {
+                double size = 1
+                double3 xformOp:translate = (11.700, 25.000, 0.300)
+                float3 xformOp:scale = (11.400, 43.000, 0.600)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "zone_drone_corridor"
+            {
+                double size = 1
+                double3 xformOp:translate = (11.700, 25.000, 17.500)
+                float3 xformOp:scale = (12.000, 44.000, 25.000)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "zone_gate"
+            {
+                double size = 1
+                double3 xformOp:translate = (20.000, 0.000, 1.000)
+                float3 xformOp:scale = (6.000, 4.000, 2.000)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+}
