@@ -1,0 +1,2860 @@
+{
+  "site_id": "SOLAR-BLK-01",
+  "spec_version": "v0.1",
+  "spec_hash": "faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da",
+  "generated_at": "2026-12-23T19:31:28.171932+00:00",
+  "tf2_version": "v0.1",
+  "root_frame": "wgs84",
+  "site_frame": "site_enu",
+  "rotation_convention": "R = Rz(yaw)*Ry(pitch)*Rx(roll); quaternion xyzw",
+  "units": "m, deg, quaternion xyzw",
+  "frame_count": 77,
+  "static_transform_count": 74,
+  "dynamic_pose_count": 2,
+  "dynamic_roots": [
+    "DR-01",
+    "RV-01"
+  ],
+  "frames": [
+    {
+      "frame_id": "wgs84",
+      "parent_frame_id": null,
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "geodetic"
+    },
+    {
+      "frame_id": "site_enu",
+      "parent_frame_id": "wgs84",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "local_enu"
+    },
+    {
+      "frame_id": "block_origin",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        20.0,
+        30.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "block"
+    },
+    {
+      "frame_id": "array_origin",
+      "parent_frame_id": "block_origin",
+      "translation_m": [
+        -14.0,
+        -26.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "array"
+    },
+    {
+      "frame_id": "R-01",
+      "parent_frame_id": "array_origin",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "row"
+    },
+    {
+      "frame_id": "P-0001",
+      "parent_frame_id": "R-01",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0002",
+      "parent_frame_id": "R-01",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0003",
+      "parent_frame_id": "R-01",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0004",
+      "parent_frame_id": "R-01",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0005",
+      "parent_frame_id": "R-01",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "R-02",
+      "parent_frame_id": "array_origin",
+      "translation_m": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "row"
+    },
+    {
+      "frame_id": "P-0006",
+      "parent_frame_id": "R-02",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0007",
+      "parent_frame_id": "R-02",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0008",
+      "parent_frame_id": "R-02",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0009",
+      "parent_frame_id": "R-02",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0010",
+      "parent_frame_id": "R-02",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "R-03",
+      "parent_frame_id": "array_origin",
+      "translation_m": [
+        0.0,
+        12.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "row"
+    },
+    {
+      "frame_id": "P-0011",
+      "parent_frame_id": "R-03",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0012",
+      "parent_frame_id": "R-03",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0013",
+      "parent_frame_id": "R-03",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0014",
+      "parent_frame_id": "R-03",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0015",
+      "parent_frame_id": "R-03",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "R-04",
+      "parent_frame_id": "array_origin",
+      "translation_m": [
+        0.0,
+        18.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "row"
+    },
+    {
+      "frame_id": "P-0016",
+      "parent_frame_id": "R-04",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0017",
+      "parent_frame_id": "R-04",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0018",
+      "parent_frame_id": "R-04",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0019",
+      "parent_frame_id": "R-04",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0020",
+      "parent_frame_id": "R-04",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "R-05",
+      "parent_frame_id": "array_origin",
+      "translation_m": [
+        0.0,
+        24.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "row"
+    },
+    {
+      "frame_id": "P-0021",
+      "parent_frame_id": "R-05",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0022",
+      "parent_frame_id": "R-05",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0023",
+      "parent_frame_id": "R-05",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0024",
+      "parent_frame_id": "R-05",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0025",
+      "parent_frame_id": "R-05",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "R-06",
+      "parent_frame_id": "array_origin",
+      "translation_m": [
+        0.0,
+        30.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "row"
+    },
+    {
+      "frame_id": "P-0026",
+      "parent_frame_id": "R-06",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0027",
+      "parent_frame_id": "R-06",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0028",
+      "parent_frame_id": "R-06",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0029",
+      "parent_frame_id": "R-06",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0030",
+      "parent_frame_id": "R-06",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "R-07",
+      "parent_frame_id": "array_origin",
+      "translation_m": [
+        0.0,
+        36.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "row"
+    },
+    {
+      "frame_id": "P-0031",
+      "parent_frame_id": "R-07",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0032",
+      "parent_frame_id": "R-07",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0033",
+      "parent_frame_id": "R-07",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0034",
+      "parent_frame_id": "R-07",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0035",
+      "parent_frame_id": "R-07",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "R-08",
+      "parent_frame_id": "array_origin",
+      "translation_m": [
+        0.0,
+        42.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "row"
+    },
+    {
+      "frame_id": "P-0036",
+      "parent_frame_id": "R-08",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0037",
+      "parent_frame_id": "R-08",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0038",
+      "parent_frame_id": "R-08",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0039",
+      "parent_frame_id": "R-08",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "P-0040",
+      "parent_frame_id": "R-08",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_rpy_deg": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ],
+      "is_static": true,
+      "kind": "panel"
+    },
+    {
+      "frame_id": "TH-01",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        15.0,
+        56.31
+      ],
+      "rotation_xyzw": [
+        -0.06158989,
+        0.11508159,
+        0.46782163,
+        0.87413147
+      ],
+      "is_static": true,
+      "kind": "thermal_camera"
+    },
+    {
+      "frame_id": "RGB-01",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        15.0,
+        56.31
+      ],
+      "rotation_xyzw": [
+        -0.06158989,
+        0.11508159,
+        0.46782163,
+        0.87413147
+      ],
+      "is_static": true,
+      "kind": "rgb_camera"
+    },
+    {
+      "frame_id": "TH-02",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        20.0,
+        0.0,
+        6.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        15.0,
+        90.0
+      ],
+      "rotation_xyzw": [
+        -0.09229596,
+        0.09229596,
+        0.70105738,
+        0.70105738
+      ],
+      "is_static": true,
+      "kind": "thermal_camera"
+    },
+    {
+      "frame_id": "RGB-02",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        20.0,
+        0.0,
+        6.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        15.0,
+        90.0
+      ],
+      "rotation_xyzw": [
+        -0.09229596,
+        0.09229596,
+        0.70105738,
+        0.70105738
+      ],
+      "is_static": true,
+      "kind": "rgb_camera"
+    },
+    {
+      "frame_id": "TH-03",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        40.0,
+        0.0,
+        6.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        15.0,
+        123.69
+      ],
+      "rotation_xyzw": [
+        -0.11508159,
+        0.06158989,
+        0.87413147,
+        0.46782163
+      ],
+      "is_static": true,
+      "kind": "thermal_camera"
+    },
+    {
+      "frame_id": "RGB-03",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        40.0,
+        0.0,
+        6.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        15.0,
+        123.69
+      ],
+      "rotation_xyzw": [
+        -0.11508159,
+        0.06158989,
+        0.87413147,
+        0.46782163
+      ],
+      "is_static": true,
+      "kind": "rgb_camera"
+    },
+    {
+      "frame_id": "TH-04",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        40.0,
+        60.0,
+        6.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        15.0,
+        -123.69
+      ],
+      "rotation_xyzw": [
+        0.11508159,
+        0.06158989,
+        -0.87413147,
+        0.46782163
+      ],
+      "is_static": true,
+      "kind": "thermal_camera"
+    },
+    {
+      "frame_id": "RGB-04",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        40.0,
+        60.0,
+        6.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        15.0,
+        -123.69
+      ],
+      "rotation_xyzw": [
+        0.11508159,
+        0.06158989,
+        -0.87413147,
+        0.46782163
+      ],
+      "is_static": true,
+      "kind": "rgb_camera"
+    },
+    {
+      "frame_id": "TH-05",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        20.0,
+        60.0,
+        6.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        15.0,
+        -90.0
+      ],
+      "rotation_xyzw": [
+        0.09229596,
+        0.09229596,
+        -0.70105738,
+        0.70105738
+      ],
+      "is_static": true,
+      "kind": "thermal_camera"
+    },
+    {
+      "frame_id": "RGB-05",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        20.0,
+        60.0,
+        6.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        15.0,
+        -90.0
+      ],
+      "rotation_xyzw": [
+        0.09229596,
+        0.09229596,
+        -0.70105738,
+        0.70105738
+      ],
+      "is_static": true,
+      "kind": "rgb_camera"
+    },
+    {
+      "frame_id": "TH-06",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        0.0,
+        60.0,
+        6.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        15.0,
+        -56.31
+      ],
+      "rotation_xyzw": [
+        0.06158989,
+        0.11508159,
+        -0.46782163,
+        0.87413147
+      ],
+      "is_static": true,
+      "kind": "thermal_camera"
+    },
+    {
+      "frame_id": "RGB-06",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        0.0,
+        60.0,
+        6.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        15.0,
+        -56.31
+      ],
+      "rotation_xyzw": [
+        0.06158989,
+        0.11508159,
+        -0.46782163,
+        0.87413147
+      ],
+      "is_static": true,
+      "kind": "rgb_camera"
+    },
+    {
+      "frame_id": "LIDAR-01",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        36.0,
+        30.0,
+        2.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "lidar"
+    },
+    {
+      "frame_id": "RADAR-01",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        20.0,
+        -1.0,
+        2.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.70710678,
+        0.70710678
+      ],
+      "is_static": true,
+      "kind": "radar"
+    },
+    {
+      "frame_id": "WX-01",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        38.0,
+        58.0,
+        3.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "weather"
+    },
+    {
+      "frame_id": "CB-01",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        36.0,
+        30.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "combiner_box"
+    },
+    {
+      "frame_id": "INV-01",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        45.0,
+        30.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "inverter_station"
+    },
+    {
+      "frame_id": "DS-01",
+      "parent_frame_id": "CB-01",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "disconnect"
+    },
+    {
+      "frame_id": "DS-02",
+      "parent_frame_id": "CB-01",
+      "translation_m": [
+        0.8,
+        0.0,
+        0.5
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "disconnect"
+    },
+    {
+      "frame_id": "SIREN-01",
+      "parent_frame_id": "CB-01",
+      "translation_m": [
+        0.0,
+        0.0,
+        2.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "siren"
+    },
+    {
+      "frame_id": "WL-01",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        20.0,
+        0.0,
+        2.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "warning_light"
+    },
+    {
+      "frame_id": "WL-02",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        36.0,
+        30.0,
+        2.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "warning_light"
+    },
+    {
+      "frame_id": "GATE-01",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        20.0,
+        0.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": true,
+      "kind": "gate"
+    },
+    {
+      "frame_id": "RV-01",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        -3.0,
+        3.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": false,
+      "kind": "rover_base_link"
+    },
+    {
+      "frame_id": "DR-01",
+      "parent_frame_id": "site_enu",
+      "translation_m": [
+        43.0,
+        62.0,
+        0.0
+      ],
+      "rotation_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "is_static": false,
+      "kind": "drone_base_link"
+    }
+  ],
+  "static_transforms": [
+    {
+      "parent_frame_id": "wgs84",
+      "child_frame_id": "site_enu",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "block_origin",
+      "translation_m": [
+        20.0,
+        30.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "block_origin",
+      "child_frame_id": "array_origin",
+      "translation_m": [
+        -14.0,
+        -26.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "array_origin",
+      "child_frame_id": "R-01",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "R-01",
+      "child_frame_id": "P-0001",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-01",
+      "child_frame_id": "P-0002",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-01",
+      "child_frame_id": "P-0003",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-01",
+      "child_frame_id": "P-0004",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-01",
+      "child_frame_id": "P-0005",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "array_origin",
+      "child_frame_id": "R-02",
+      "translation_m": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "R-02",
+      "child_frame_id": "P-0006",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-02",
+      "child_frame_id": "P-0007",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-02",
+      "child_frame_id": "P-0008",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-02",
+      "child_frame_id": "P-0009",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-02",
+      "child_frame_id": "P-0010",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "array_origin",
+      "child_frame_id": "R-03",
+      "translation_m": [
+        0.0,
+        12.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "R-03",
+      "child_frame_id": "P-0011",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-03",
+      "child_frame_id": "P-0012",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-03",
+      "child_frame_id": "P-0013",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-03",
+      "child_frame_id": "P-0014",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-03",
+      "child_frame_id": "P-0015",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "array_origin",
+      "child_frame_id": "R-04",
+      "translation_m": [
+        0.0,
+        18.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "R-04",
+      "child_frame_id": "P-0016",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-04",
+      "child_frame_id": "P-0017",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-04",
+      "child_frame_id": "P-0018",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-04",
+      "child_frame_id": "P-0019",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-04",
+      "child_frame_id": "P-0020",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "array_origin",
+      "child_frame_id": "R-05",
+      "translation_m": [
+        0.0,
+        24.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "R-05",
+      "child_frame_id": "P-0021",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-05",
+      "child_frame_id": "P-0022",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-05",
+      "child_frame_id": "P-0023",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-05",
+      "child_frame_id": "P-0024",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-05",
+      "child_frame_id": "P-0025",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "array_origin",
+      "child_frame_id": "R-06",
+      "translation_m": [
+        0.0,
+        30.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "R-06",
+      "child_frame_id": "P-0026",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-06",
+      "child_frame_id": "P-0027",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-06",
+      "child_frame_id": "P-0028",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-06",
+      "child_frame_id": "P-0029",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-06",
+      "child_frame_id": "P-0030",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "array_origin",
+      "child_frame_id": "R-07",
+      "translation_m": [
+        0.0,
+        36.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "R-07",
+      "child_frame_id": "P-0031",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-07",
+      "child_frame_id": "P-0032",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-07",
+      "child_frame_id": "P-0033",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-07",
+      "child_frame_id": "P-0034",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-07",
+      "child_frame_id": "P-0035",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "array_origin",
+      "child_frame_id": "R-08",
+      "translation_m": [
+        0.0,
+        42.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "R-08",
+      "child_frame_id": "P-0036",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-08",
+      "child_frame_id": "P-0037",
+      "translation_m": [
+        2.28,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-08",
+      "child_frame_id": "P-0038",
+      "translation_m": [
+        4.56,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-08",
+      "child_frame_id": "P-0039",
+      "translation_m": [
+        6.84,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "R-08",
+      "child_frame_id": "P-0040",
+      "translation_m": [
+        9.12,
+        0.0,
+        0.8
+      ],
+      "rotation_xyzw": [
+        0.21643961,
+        0.0,
+        0.0,
+        0.97629601
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "TH-01",
+      "translation_m": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "rotation_xyzw": [
+        -0.06158989,
+        0.11508159,
+        0.46782163,
+        0.87413147
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "RGB-01",
+      "translation_m": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "rotation_xyzw": [
+        -0.06158989,
+        0.11508159,
+        0.46782163,
+        0.87413147
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "TH-02",
+      "translation_m": [
+        20.0,
+        0.0,
+        6.0
+      ],
+      "rotation_xyzw": [
+        -0.09229596,
+        0.09229596,
+        0.70105738,
+        0.70105738
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "RGB-02",
+      "translation_m": [
+        20.0,
+        0.0,
+        6.0
+      ],
+      "rotation_xyzw": [
+        -0.09229596,
+        0.09229596,
+        0.70105738,
+        0.70105738
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "TH-03",
+      "translation_m": [
+        40.0,
+        0.0,
+        6.0
+      ],
+      "rotation_xyzw": [
+        -0.11508159,
+        0.06158989,
+        0.87413147,
+        0.46782163
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "RGB-03",
+      "translation_m": [
+        40.0,
+        0.0,
+        6.0
+      ],
+      "rotation_xyzw": [
+        -0.11508159,
+        0.06158989,
+        0.87413147,
+        0.46782163
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "TH-04",
+      "translation_m": [
+        40.0,
+        60.0,
+        6.0
+      ],
+      "rotation_xyzw": [
+        0.11508159,
+        0.06158989,
+        -0.87413147,
+        0.46782163
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "RGB-04",
+      "translation_m": [
+        40.0,
+        60.0,
+        6.0
+      ],
+      "rotation_xyzw": [
+        0.11508159,
+        0.06158989,
+        -0.87413147,
+        0.46782163
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "TH-05",
+      "translation_m": [
+        20.0,
+        60.0,
+        6.0
+      ],
+      "rotation_xyzw": [
+        0.09229596,
+        0.09229596,
+        -0.70105738,
+        0.70105738
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "RGB-05",
+      "translation_m": [
+        20.0,
+        60.0,
+        6.0
+      ],
+      "rotation_xyzw": [
+        0.09229596,
+        0.09229596,
+        -0.70105738,
+        0.70105738
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "TH-06",
+      "translation_m": [
+        0.0,
+        60.0,
+        6.0
+      ],
+      "rotation_xyzw": [
+        0.06158989,
+        0.11508159,
+        -0.46782163,
+        0.87413147
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "RGB-06",
+      "translation_m": [
+        0.0,
+        60.0,
+        6.0
+      ],
+      "rotation_xyzw": [
+        0.06158989,
+        0.11508159,
+        -0.46782163,
+        0.87413147
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "LIDAR-01",
+      "translation_m": [
+        36.0,
+        30.0,
+        2.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "RADAR-01",
+      "translation_m": [
+        20.0,
+        -1.0,
+        2.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.70710678,
+        0.70710678
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "WX-01",
+      "translation_m": [
+        38.0,
+        58.0,
+        3.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "CB-01",
+      "translation_m": [
+        36.0,
+        30.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "INV-01",
+      "translation_m": [
+        45.0,
+        30.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "CB-01",
+      "child_frame_id": "DS-01",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "CB-01",
+      "child_frame_id": "DS-02",
+      "translation_m": [
+        0.8,
+        0.0,
+        0.5
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "CB-01",
+      "child_frame_id": "SIREN-01",
+      "translation_m": [
+        0.0,
+        0.0,
+        2.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "WL-01",
+      "translation_m": [
+        20.0,
+        0.0,
+        2.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "WL-02",
+      "translation_m": [
+        36.0,
+        30.0,
+        2.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "GATE-01",
+      "translation_m": [
+        20.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "dynamic_poses": [
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "RV-01",
+      "translation_m": [
+        -3.0,
+        3.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "initial_pose_from": "frames.yaml (dock pose)"
+    },
+    {
+      "parent_frame_id": "site_enu",
+      "child_frame_id": "DR-01",
+      "translation_m": [
+        43.0,
+        62.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "initial_pose_from": "frames.yaml (dock pose)"
+    }
+  ]
+}
