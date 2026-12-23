@@ -1,0 +1,1689 @@
+{
+  "site_id": "SOLAR-BLK-01",
+  "spec_hash": "faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da",
+  "generated_at": "2026-12-23T06:09:03.903167+00:00",
+  "model": "T_panel = T_ambient + (irradiance/1000) * 25",
+  "note": "initial prior \u2014 refined by learned_dynamics after real observations",
+  "baselines": {
+    "P-0001": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0002": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0003": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0004": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0005": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0006": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0007": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0008": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0009": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0010": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0011": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0012": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0013": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0014": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0015": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0016": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0017": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0018": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0019": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0020": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0021": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0022": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0023": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0024": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0025": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0026": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0027": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0028": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0029": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0030": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0031": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0032": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0033": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0034": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0035": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0036": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0037": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0038": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0039": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    },
+    "P-0040": {
+      "curve": [
+        {
+          "hour": "06:00",
+          "ambient_c": 22,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 22.0
+        },
+        {
+          "hour": "09:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 500,
+          "expected_panel_c": 42.5
+        },
+        {
+          "hour": "12:00",
+          "ambient_c": 38,
+          "irradiance_w_m2": 1050,
+          "expected_panel_c": 64.2
+        },
+        {
+          "hour": "15:00",
+          "ambient_c": 42,
+          "irradiance_w_m2": 800,
+          "expected_panel_c": 62.0
+        },
+        {
+          "hour": "18:00",
+          "ambient_c": 35,
+          "irradiance_w_m2": 150,
+          "expected_panel_c": 38.8
+        },
+        {
+          "hour": "21:00",
+          "ambient_c": 30,
+          "irradiance_w_m2": 0,
+          "expected_panel_c": 30.0
+        }
+      ],
+      "source": "initial_prior",
+      "confidence": "low"
+    }
+  }
+}
