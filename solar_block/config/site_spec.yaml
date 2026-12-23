@@ -1,0 +1,205 @@
+site_id: SOLAR-BLK-01
+site_name: Practice Solar Block 01
+site_type: utility_pv_single_inverter
+version: v0.1
+status: locked
+capture_method: synthetic
+units:
+  length: m
+  angle: deg
+  power: kW
+datum: WGS84
+origin_enu:
+  lat: 0.0
+  lon: 0.0
+  alt: 0.0
+axes:
+  x: East
+  y: North
+  z: Up
+handedness: right
+terrain:
+  type: flat_graded_gravel
+  slope_max_pct: 1
+  elev_m: 0.0
+  temp_c:
+  - -5
+  - 52
+  surface_temp_c_max: 70
+  wind_mps:
+  - 0
+  - 25
+  gust_mps_max: 35
+  humidity_pct:
+  - 5
+  - 95
+  rain_mm_h:
+  - 0
+  - 20
+  irradiance_w_m2:
+  - 0
+  - 1100
+  dust: high
+block:
+  footprint_m:
+  - 60
+  - 40
+  fence:
+    type: chain_link
+    height_m: 2.4
+    corners: 4
+    midpoints: 2
+  gate:
+    id: GATE-01
+    side: south
+    width_m: 6.0
+  access_road:
+    side: south
+    width_m: 4.0
+  perimeter_poles: 6
+array:
+  panel_count: 40
+  rows: 8
+  panels_per_row: 5
+  panel:
+    w: 550
+    dims_m:
+    - 2.28
+    - 1.13
+    tilt_deg: 25
+    azimuth_deg: 180
+  row_pitch_m: 6.0
+  mount_height_m: 0.8
+  foundation: driven_posts
+strings:
+  count: 2
+  panels_per_string: 20
+  S-01:
+    rows:
+    - 1
+    - 2
+    - 3
+    - 4
+    panels:
+    - P-0001
+    - P-0020
+  S-02:
+    rows:
+    - 5
+    - 6
+    - 7
+    - 8
+    panels:
+    - P-0021
+    - P-0040
+assets:
+  CB-01:
+    type: combiner_box
+    location: east_mid
+  INV-01:
+    type: inverter_station
+    location: east_outside
+  DS-01:
+    type: disconnect
+    string: S-01
+    location: CB-01
+  DS-02:
+    type: disconnect
+    string: S-02
+    location: CB-01
+  SIREN-01:
+    type: siren
+    location: combiner_area
+  WL-01:
+    type: warning_light
+    location: gate
+  WL-02:
+    type: warning_light
+    location: combiner_area
+zones:
+  zone_block:
+    polygon: block_boundary
+  zone_array:
+    polygon: array_region
+  zone_restricted:
+    polygon: combiner_inverter_footprint
+  zone_no_fly:
+    polygon: inverter_combiner_plus_10m
+  zone_rover_keepout:
+    polygon: panel_rows
+  zone_drone_corridor:
+    agl_m:
+    - 5
+    - 30
+  zone_gate:
+    polygon: gate_approach
+sensors:
+  thermal:
+  - TH-01
+  - TH-02
+  - TH-03
+  - TH-04
+  - TH-05
+  - TH-06
+  rgb:
+  - RGB-01
+  - RGB-02
+  - RGB-03
+  - RGB-04
+  - RGB-05
+  - RGB-06
+  lidar:
+  - LIDAR-01
+  radar:
+  - RADAR-01
+  weather:
+  - WX-01
+  inverter_telemetry:
+  - INV-01
+  pole_height_m: 6.0
+robots:
+  rover:
+    id: RV-01
+    payload: brush_and_arm
+    dock: south_west
+    max_speed_mps: 1.5
+    aisle_width_m: 2.0
+  drone:
+    id: DR-01
+    dock: north_east
+    agl_m:
+    - 5
+    - 30
+    max_speed_mps: 10.0
+  comms:
+  - mesh
+  - 5g
+  - comms_denied_fallback
+anchors:
+  site_origin: block_south_west_ground
+  block_origin: block_centroid_ground
+  array_origin: row1_panel1_ground
+  panel_origin: panel_south_west
+  sensor_origin: sensor_mount
+  robot_origin: robot_base_link
+naming:
+  panel: P-%04d
+  row: R-%02d
+  string: S-%02d
+  combiner: CB-%02d
+  inverter: INV-%02d
+  disconnect: DS-%02d
+  thermal: TH-%02d
+  rgb: RGB-%02d
+  lidar: LIDAR-%02d
+  radar: RADAR-%02d
+  weather: WX-%02d
+  rover: RV-%02d
+  drone: DR-%02d
+  zone_prefix: zone_
+versioning:
+  twin_version: v0.1
+  spec_hash: faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da
+  capture_date: null
+  diff_from_prev: null
+  publish_state: locked
