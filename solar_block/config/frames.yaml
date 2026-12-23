@@ -1,0 +1,869 @@
+site_id: SOLAR-BLK-01
+spec_version: v0.1
+spec_hash: faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da
+generated_at: '2026-12-23T09:03:23.728340+00:00'
+units: m, deg
+datum: WGS84
+geodetic_origin:
+  lat: 0.0
+  lon: 0.0
+  alt: 0.0
+axes:
+  x: East
+  y: North
+  z: Up
+handedness: right
+rotation_convention: R = Rz(yaw)*Ry(pitch)*Rx(roll) in site ENU; panel tilt = +25
+  deg about x(East); camera pitch 15 = 15 deg below horizon
+block_extent_m:
+  north: 60.0
+  east: 40.0
+frame_count: 77
+frames:
+- name: wgs84
+  parent: null
+  translation_m:
+  - 0.0
+  - 0.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: geodetic
+- name: site_enu
+  parent: wgs84
+  translation_m:
+  - 0.0
+  - 0.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: local_enu
+- name: block_origin
+  parent: site_enu
+  translation_m:
+  - 20.0
+  - 30.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: block
+- name: array_origin
+  parent: block_origin
+  translation_m:
+  - -14.0
+  - -26.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: array
+- name: R-01
+  parent: array_origin
+  translation_m:
+  - 0.0
+  - 0.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: row
+- name: P-0001
+  parent: R-01
+  translation_m:
+  - 0.0
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0002
+  parent: R-01
+  translation_m:
+  - 2.28
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0003
+  parent: R-01
+  translation_m:
+  - 4.56
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0004
+  parent: R-01
+  translation_m:
+  - 6.84
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0005
+  parent: R-01
+  translation_m:
+  - 9.12
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: R-02
+  parent: array_origin
+  translation_m:
+  - 0.0
+  - 6.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: row
+- name: P-0006
+  parent: R-02
+  translation_m:
+  - 0.0
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0007
+  parent: R-02
+  translation_m:
+  - 2.28
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0008
+  parent: R-02
+  translation_m:
+  - 4.56
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0009
+  parent: R-02
+  translation_m:
+  - 6.84
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0010
+  parent: R-02
+  translation_m:
+  - 9.12
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: R-03
+  parent: array_origin
+  translation_m:
+  - 0.0
+  - 12.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: row
+- name: P-0011
+  parent: R-03
+  translation_m:
+  - 0.0
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0012
+  parent: R-03
+  translation_m:
+  - 2.28
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0013
+  parent: R-03
+  translation_m:
+  - 4.56
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0014
+  parent: R-03
+  translation_m:
+  - 6.84
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0015
+  parent: R-03
+  translation_m:
+  - 9.12
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: R-04
+  parent: array_origin
+  translation_m:
+  - 0.0
+  - 18.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: row
+- name: P-0016
+  parent: R-04
+  translation_m:
+  - 0.0
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0017
+  parent: R-04
+  translation_m:
+  - 2.28
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0018
+  parent: R-04
+  translation_m:
+  - 4.56
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0019
+  parent: R-04
+  translation_m:
+  - 6.84
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0020
+  parent: R-04
+  translation_m:
+  - 9.12
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: R-05
+  parent: array_origin
+  translation_m:
+  - 0.0
+  - 24.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: row
+- name: P-0021
+  parent: R-05
+  translation_m:
+  - 0.0
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0022
+  parent: R-05
+  translation_m:
+  - 2.28
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0023
+  parent: R-05
+  translation_m:
+  - 4.56
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0024
+  parent: R-05
+  translation_m:
+  - 6.84
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0025
+  parent: R-05
+  translation_m:
+  - 9.12
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: R-06
+  parent: array_origin
+  translation_m:
+  - 0.0
+  - 30.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: row
+- name: P-0026
+  parent: R-06
+  translation_m:
+  - 0.0
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0027
+  parent: R-06
+  translation_m:
+  - 2.28
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0028
+  parent: R-06
+  translation_m:
+  - 4.56
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0029
+  parent: R-06
+  translation_m:
+  - 6.84
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0030
+  parent: R-06
+  translation_m:
+  - 9.12
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: R-07
+  parent: array_origin
+  translation_m:
+  - 0.0
+  - 36.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: row
+- name: P-0031
+  parent: R-07
+  translation_m:
+  - 0.0
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0032
+  parent: R-07
+  translation_m:
+  - 2.28
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0033
+  parent: R-07
+  translation_m:
+  - 4.56
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0034
+  parent: R-07
+  translation_m:
+  - 6.84
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0035
+  parent: R-07
+  translation_m:
+  - 9.12
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: R-08
+  parent: array_origin
+  translation_m:
+  - 0.0
+  - 42.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: row
+- name: P-0036
+  parent: R-08
+  translation_m:
+  - 0.0
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0037
+  parent: R-08
+  translation_m:
+  - 2.28
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0038
+  parent: R-08
+  translation_m:
+  - 4.56
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0039
+  parent: R-08
+  translation_m:
+  - 6.84
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: P-0040
+  parent: R-08
+  translation_m:
+  - 9.12
+  - 0.0
+  - 0.8
+  rotation_rpy_deg:
+  - 25.0
+  - 0.0
+  - 0.0
+  kind: panel
+- name: TH-01
+  parent: site_enu
+  translation_m:
+  - 0.0
+  - 0.0
+  - 6.0
+  rotation_rpy_deg:
+  - 0.0
+  - 15.0
+  - 56.31
+  kind: thermal_camera
+- name: RGB-01
+  parent: site_enu
+  translation_m:
+  - 0.0
+  - 0.0
+  - 6.0
+  rotation_rpy_deg:
+  - 0.0
+  - 15.0
+  - 56.31
+  kind: rgb_camera
+- name: TH-02
+  parent: site_enu
+  translation_m:
+  - 20.0
+  - 0.0
+  - 6.0
+  rotation_rpy_deg:
+  - 0.0
+  - 15.0
+  - 90.0
+  kind: thermal_camera
+- name: RGB-02
+  parent: site_enu
+  translation_m:
+  - 20.0
+  - 0.0
+  - 6.0
+  rotation_rpy_deg:
+  - 0.0
+  - 15.0
+  - 90.0
+  kind: rgb_camera
+- name: TH-03
+  parent: site_enu
+  translation_m:
+  - 40.0
+  - 0.0
+  - 6.0
+  rotation_rpy_deg:
+  - 0.0
+  - 15.0
+  - 123.69
+  kind: thermal_camera
+- name: RGB-03
+  parent: site_enu
+  translation_m:
+  - 40.0
+  - 0.0
+  - 6.0
+  rotation_rpy_deg:
+  - 0.0
+  - 15.0
+  - 123.69
+  kind: rgb_camera
+- name: TH-04
+  parent: site_enu
+  translation_m:
+  - 40.0
+  - 60.0
+  - 6.0
+  rotation_rpy_deg:
+  - 0.0
+  - 15.0
+  - -123.69
+  kind: thermal_camera
+- name: RGB-04
+  parent: site_enu
+  translation_m:
+  - 40.0
+  - 60.0
+  - 6.0
+  rotation_rpy_deg:
+  - 0.0
+  - 15.0
+  - -123.69
+  kind: rgb_camera
+- name: TH-05
+  parent: site_enu
+  translation_m:
+  - 20.0
+  - 60.0
+  - 6.0
+  rotation_rpy_deg:
+  - 0.0
+  - 15.0
+  - -90.0
+  kind: thermal_camera
+- name: RGB-05
+  parent: site_enu
+  translation_m:
+  - 20.0
+  - 60.0
+  - 6.0
+  rotation_rpy_deg:
+  - 0.0
+  - 15.0
+  - -90.0
+  kind: rgb_camera
+- name: TH-06
+  parent: site_enu
+  translation_m:
+  - 0.0
+  - 60.0
+  - 6.0
+  rotation_rpy_deg:
+  - 0.0
+  - 15.0
+  - -56.31
+  kind: thermal_camera
+- name: RGB-06
+  parent: site_enu
+  translation_m:
+  - 0.0
+  - 60.0
+  - 6.0
+  rotation_rpy_deg:
+  - 0.0
+  - 15.0
+  - -56.31
+  kind: rgb_camera
+- name: LIDAR-01
+  parent: site_enu
+  translation_m:
+  - 36.0
+  - 30.0
+  - 2.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: lidar
+- name: RADAR-01
+  parent: site_enu
+  translation_m:
+  - 20.0
+  - -1.0
+  - 2.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 90.0
+  kind: radar
+- name: WX-01
+  parent: site_enu
+  translation_m:
+  - 38.0
+  - 58.0
+  - 3.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: weather
+- name: CB-01
+  parent: site_enu
+  translation_m:
+  - 36.0
+  - 30.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: combiner_box
+- name: INV-01
+  parent: site_enu
+  translation_m:
+  - 45.0
+  - 30.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: inverter_station
+- name: DS-01
+  parent: CB-01
+  translation_m:
+  - 0.0
+  - 0.0
+  - 0.5
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: disconnect
+- name: DS-02
+  parent: CB-01
+  translation_m:
+  - 0.8
+  - 0.0
+  - 0.5
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: disconnect
+- name: SIREN-01
+  parent: CB-01
+  translation_m:
+  - 0.0
+  - 0.0
+  - 2.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: siren
+- name: WL-01
+  parent: site_enu
+  translation_m:
+  - 20.0
+  - 0.0
+  - 2.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: warning_light
+- name: WL-02
+  parent: site_enu
+  translation_m:
+  - 36.0
+  - 30.0
+  - 2.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: warning_light
+- name: GATE-01
+  parent: site_enu
+  translation_m:
+  - 20.0
+  - 0.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: gate
+- name: RV-01
+  parent: site_enu
+  translation_m:
+  - -3.0
+  - 3.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: rover_base_link
+- name: DR-01
+  parent: site_enu
+  translation_m:
+  - 43.0
+  - 62.0
+  - 0.0
+  rotation_rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  kind: drone_base_link
