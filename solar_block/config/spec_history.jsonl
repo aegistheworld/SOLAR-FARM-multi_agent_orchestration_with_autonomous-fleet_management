@@ -6,3 +6,4 @@
 {"event": "frames_built", "spec_hash": "faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da", "frame_count": 77, "at": "2026-12-23T09:03:23.736304+00:00"}
 {"event": "ontology_built", "spec_hash": "faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da", "relationship_count": 284, "zone_count": 7, "at": "2026-12-23T10:00:02.675123+00:00"}
 {"event": "usd_scene_built", "spec_hash": "faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da", "usd_path": "assets/solar_block.usda", "frame_count": 77, "at": "2026-12-23T18:32:45.930747+00:00"}
+{"event": "mujoco_scene_built", "spec_hash": "faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da", "xml_path": "assets/solar_block.xml", "frame_count": 77, "at": "2026-12-23T19:06:51.988990+00:00"}
