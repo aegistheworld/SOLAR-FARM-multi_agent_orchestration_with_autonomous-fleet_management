@@ -1,0 +1,1275 @@
+site_id: SOLAR-BLK-01
+spec_version: v0.1
+spec_hash: faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da
+generated_at: '2026-12-23T10:00:02.659562+00:00'
+ontology_version: v0.1
+classes:
+  infrastructure:
+    panel:
+      description: Photovoltaic module mounted on a row
+      states:
+      - unknown
+      - normal
+      - hotspot
+      - dust
+      - shadow
+      - defect
+      - shutdown
+      - maintenance
+      attributes:
+      - panel_id
+      - row
+      - string
+      - combiner
+      - disconnect
+      - inverter
+      - frame_anchor
+    row:
+      description: East-West line of 5 panels at fixed pitch
+      attributes:
+      - row_id
+      - pitch_m
+      - tilt_deg
+      - azimuth_deg
+    string:
+      description: Electrical chain of 20 panels feeding one disconnect
+      states:
+      - normal
+      - fault
+      - shutdown
+      attributes:
+      - string_id
+      - panels
+      - disconnect
+      - combiner
+    combiner_box:
+      description: Junction box where strings meet DC bus
+      attributes:
+      - asset_id
+      - location
+    inverter_station:
+      description: Converts DC string power to AC export
+      states:
+      - normal
+      - derated
+      - fault
+      - offline
+      attributes:
+      - asset_id
+      - location
+      - telemetry_stream
+    disconnect:
+      description: Physical breaker isolating one string at combiner
+      states:
+      - closed
+      - open
+      - fault
+      - unknown
+      attributes:
+      - asset_id
+      - string
+      - location
+    fence:
+      description: Perimeter enclosure (chain-link, 2.4 m)
+      attributes:
+      - height_m
+      - corners
+      - midpoints
+    gate:
+      description: South vehicle access gate
+      states:
+      - closed
+      - open
+      - forced
+      attributes:
+      - gate_id
+      - side
+      - width_m
+    siren:
+      description: Audible warning device at combiner area
+      states:
+      - 'off'
+      - 'on'
+    warning_light:
+      description: Visual warning beacon at gate/combiner
+      states:
+      - 'off'
+      - 'on'
+    weather_station:
+      description: Site irradiance, temp, wind, dust sensor
+      attributes:
+      - asset_id
+    sensor_thermal:
+      description: Pole-mounted radiometric thermal camera
+      states:
+      - online
+      - degraded
+      - offline
+      attributes:
+      - sensor_id
+      - pole_height_m
+      - pose
+    sensor_rgb:
+      description: Pole-mounted visible-spectrum camera
+      states:
+      - online
+      - degraded
+      - offline
+      attributes:
+      - sensor_id
+      - pole_height_m
+      - pose
+    sensor_lidar:
+      description: Static 3D LiDAR at combiner zone
+      states:
+      - online
+      - degraded
+      - offline
+    sensor_radar:
+      description: Static perimeter radar at gate
+      states:
+      - online
+      - degraded
+      - offline
+  mobile_robots:
+    rover:
+      description: Ground UGV with brush + arm for dust cleaning and disconnect trips
+      states:
+      - idle
+      - docked
+      - charging
+      - navigating
+      - confirming
+      - brushing
+      - tripping
+      - fault
+      attributes:
+      - robot_id
+      - dock
+      - max_speed_mps
+      - payload
+    drone:
+      description: Aerial drone-in-a-box for close-up thermal confirmation
+      states:
+      - idle
+      - docked
+      - charging
+      - takeoff
+      - flying
+      - confirming
+      - returning
+      - fault
+      attributes:
+      - robot_id
+      - dock
+      - agl_m
+      - max_speed_mps
+  dynamic_entities:
+    person:
+      description: Unauthorized or authorized human detected in site
+      attributes:
+      - track_id
+      - velocity
+      - carried_object
+      - zone
+    vehicle:
+      description: Ground vehicle approaching or inside block
+      attributes:
+      - track_id
+      - velocity
+      - plate
+      - zone
+    animal:
+      description: Stray animal / bird inside perimeter
+    dust:
+      description: Dust/soiling layer on panel causing elevated temp without cell
+        defect
+      fault_class: true
+    shadow:
+      description: "Temporary shadow (cloud/object) causing temp difference \u2014\
+        \ not a fault"
+      fault_class: true
+    hotspot:
+      description: Localized elevated thermal signature on panel
+      fault_class: true
+    cell_defect:
+      description: Confirmed physical PV cell/module defect
+      fault_class: true
+    smoke:
+      description: Smoke or thermal plume indicating early fire
+      fault_class: true
+    fire:
+      description: Active fire hazard
+      fault_class: true
+zones:
+  zone_block:
+    source:
+      polygon: block_boundary
+    purpose: Entire solar block footprint inside perimeter fence
+    allowed_actors:
+    - rover
+    - drone
+    - authorized_person
+    - vehicle_at_gate
+  zone_array:
+    source:
+      polygon: array_region
+    purpose: Region containing the 8 panel rows
+    allowed_actors:
+    - drone
+    - rover_in_aisles
+    - authorized_person
+  zone_restricted:
+    source:
+      polygon: combiner_inverter_footprint
+    purpose: "Combiner box + inverter footprint \u2014 unauthorized entry forbidden"
+    allowed_actors:
+    - authorized_person
+    - rover_for_disconnect
+  zone_no_fly:
+    source:
+      polygon: inverter_combiner_plus_10m
+    purpose: "10 m buffer around electrical gear \u2014 drone flight prohibited"
+    allowed_actors: []
+  zone_rover_keepout:
+    source:
+      polygon: panel_rows
+    purpose: "Panel rows footprint \u2014 rover drives aisles only, not panel beds"
+    allowed_actors: []
+  zone_drone_corridor:
+    source:
+      agl_m:
+      - 5
+      - 30
+    purpose: Allowed drone flight altitude band
+    allowed_actors:
+    - drone
+  zone_gate:
+    source:
+      polygon: gate_approach
+    purpose: South vehicle gate approach
+    allowed_actors:
+    - vehicle
+    - person
+    - rover
+vocabularies:
+  fault_classes:
+  - hotspot
+  - dust
+  - shadow
+  - cell_defect
+  - smoke
+  - fire
+  - unknown
+  severity_levels:
+  - info
+  - low
+  - medium
+  - high
+  - critical
+  verification_status:
+  - suspected
+  - confirmed
+  - cleared
+  - resolved
+  entity_states:
+    panel:
+    - unknown
+    - normal
+    - hotspot
+    - dust
+    - shadow
+    - defect
+    - shutdown
+    - maintenance
+    disconnect:
+    - closed
+    - open
+    - fault
+    - unknown
+    inverter:
+    - normal
+    - derated
+    - fault
+    - offline
+    robot:
+    - idle
+    - docked
+    - charging
+    - navigating
+    - confirming
+    - brushing
+    - tripping
+    - fault
+  autonomy_levels:
+    L0: notify_only
+    L1: recommend_human_confirm
+    L2: supervised_auto_with_audit
+    L3: autonomous_with_audit
+  actions:
+    non_robot:
+    - open_work_order
+    - schedule_cleaning_crew
+    - flag_string_shutdown
+    - update_panel_record
+    - notify_human
+    - log_evidence
+    robot:
+    - rover_drive_to_panel
+    - rover_closeup_confirm
+    - rover_brush_dust
+    - rover_rescan
+    - rover_drive_to_combiner
+    - rover_trip_disconnect
+    - drone_closeup_thermal
+    - trigger_siren
+    - record_video_evidence
+instances:
+  panels:
+  - P-0001
+  - P-0002
+  - P-0003
+  - P-0004
+  - P-0005
+  - P-0006
+  - P-0007
+  - P-0008
+  - P-0009
+  - P-0010
+  - P-0011
+  - P-0012
+  - P-0013
+  - P-0014
+  - P-0015
+  - P-0016
+  - P-0017
+  - P-0018
+  - P-0019
+  - P-0020
+  - P-0021
+  - P-0022
+  - P-0023
+  - P-0024
+  - P-0025
+  - P-0026
+  - P-0027
+  - P-0028
+  - P-0029
+  - P-0030
+  - P-0031
+  - P-0032
+  - P-0033
+  - P-0034
+  - P-0035
+  - P-0036
+  - P-0037
+  - P-0038
+  - P-0039
+  - P-0040
+  rows:
+  - R-01
+  - R-02
+  - R-03
+  - R-04
+  - R-05
+  - R-06
+  - R-07
+  - R-08
+  strings:
+  - S-01
+  - S-02
+  assets:
+  - CB-01
+  - DS-01
+  - DS-02
+  - INV-01
+  - SIREN-01
+  - WL-01
+  - WL-02
+  - GATE-01
+  sensors:
+    thermal:
+    - TH-01
+    - TH-02
+    - TH-03
+    - TH-04
+    - TH-05
+    - TH-06
+    rgb:
+    - RGB-01
+    - RGB-02
+    - RGB-03
+    - RGB-04
+    - RGB-05
+    - RGB-06
+    lidar:
+    - LIDAR-01
+    radar:
+    - RADAR-01
+    weather:
+    - WX-01
+  robots:
+  - RV-01
+  - DR-01
+  zones:
+  - zone_array
+  - zone_block
+  - zone_drone_corridor
+  - zone_gate
+  - zone_no_fly
+  - zone_restricted
+  - zone_rover_keepout
+relationship_count: 284
+relationships:
+- subject: P-0001
+  predicate: part_of_row
+  object: R-01
+- subject: P-0001
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0001
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0001
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0001
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0001
+  predicate: has_frame
+  object: P-0001
+- subject: P-0002
+  predicate: part_of_row
+  object: R-01
+- subject: P-0002
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0002
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0002
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0002
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0002
+  predicate: has_frame
+  object: P-0002
+- subject: P-0003
+  predicate: part_of_row
+  object: R-01
+- subject: P-0003
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0003
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0003
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0003
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0003
+  predicate: has_frame
+  object: P-0003
+- subject: P-0004
+  predicate: part_of_row
+  object: R-01
+- subject: P-0004
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0004
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0004
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0004
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0004
+  predicate: has_frame
+  object: P-0004
+- subject: P-0005
+  predicate: part_of_row
+  object: R-01
+- subject: P-0005
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0005
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0005
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0005
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0005
+  predicate: has_frame
+  object: P-0005
+- subject: P-0006
+  predicate: part_of_row
+  object: R-02
+- subject: P-0006
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0006
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0006
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0006
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0006
+  predicate: has_frame
+  object: P-0006
+- subject: P-0007
+  predicate: part_of_row
+  object: R-02
+- subject: P-0007
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0007
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0007
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0007
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0007
+  predicate: has_frame
+  object: P-0007
+- subject: P-0008
+  predicate: part_of_row
+  object: R-02
+- subject: P-0008
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0008
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0008
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0008
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0008
+  predicate: has_frame
+  object: P-0008
+- subject: P-0009
+  predicate: part_of_row
+  object: R-02
+- subject: P-0009
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0009
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0009
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0009
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0009
+  predicate: has_frame
+  object: P-0009
+- subject: P-0010
+  predicate: part_of_row
+  object: R-02
+- subject: P-0010
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0010
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0010
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0010
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0010
+  predicate: has_frame
+  object: P-0010
+- subject: P-0011
+  predicate: part_of_row
+  object: R-03
+- subject: P-0011
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0011
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0011
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0011
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0011
+  predicate: has_frame
+  object: P-0011
+- subject: P-0012
+  predicate: part_of_row
+  object: R-03
+- subject: P-0012
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0012
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0012
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0012
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0012
+  predicate: has_frame
+  object: P-0012
+- subject: P-0013
+  predicate: part_of_row
+  object: R-03
+- subject: P-0013
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0013
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0013
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0013
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0013
+  predicate: has_frame
+  object: P-0013
+- subject: P-0014
+  predicate: part_of_row
+  object: R-03
+- subject: P-0014
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0014
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0014
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0014
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0014
+  predicate: has_frame
+  object: P-0014
+- subject: P-0015
+  predicate: part_of_row
+  object: R-03
+- subject: P-0015
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0015
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0015
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0015
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0015
+  predicate: has_frame
+  object: P-0015
+- subject: P-0016
+  predicate: part_of_row
+  object: R-04
+- subject: P-0016
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0016
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0016
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0016
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0016
+  predicate: has_frame
+  object: P-0016
+- subject: P-0017
+  predicate: part_of_row
+  object: R-04
+- subject: P-0017
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0017
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0017
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0017
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0017
+  predicate: has_frame
+  object: P-0017
+- subject: P-0018
+  predicate: part_of_row
+  object: R-04
+- subject: P-0018
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0018
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0018
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0018
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0018
+  predicate: has_frame
+  object: P-0018
+- subject: P-0019
+  predicate: part_of_row
+  object: R-04
+- subject: P-0019
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0019
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0019
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0019
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0019
+  predicate: has_frame
+  object: P-0019
+- subject: P-0020
+  predicate: part_of_row
+  object: R-04
+- subject: P-0020
+  predicate: belongs_to_string
+  object: S-01
+- subject: P-0020
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0020
+  predicate: protected_by_disconnect
+  object: DS-01
+- subject: P-0020
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0020
+  predicate: has_frame
+  object: P-0020
+- subject: P-0021
+  predicate: part_of_row
+  object: R-05
+- subject: P-0021
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0021
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0021
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0021
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0021
+  predicate: has_frame
+  object: P-0021
+- subject: P-0022
+  predicate: part_of_row
+  object: R-05
+- subject: P-0022
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0022
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0022
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0022
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0022
+  predicate: has_frame
+  object: P-0022
+- subject: P-0023
+  predicate: part_of_row
+  object: R-05
+- subject: P-0023
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0023
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0023
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0023
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0023
+  predicate: has_frame
+  object: P-0023
+- subject: P-0024
+  predicate: part_of_row
+  object: R-05
+- subject: P-0024
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0024
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0024
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0024
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0024
+  predicate: has_frame
+  object: P-0024
+- subject: P-0025
+  predicate: part_of_row
+  object: R-05
+- subject: P-0025
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0025
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0025
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0025
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0025
+  predicate: has_frame
+  object: P-0025
+- subject: P-0026
+  predicate: part_of_row
+  object: R-06
+- subject: P-0026
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0026
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0026
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0026
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0026
+  predicate: has_frame
+  object: P-0026
+- subject: P-0027
+  predicate: part_of_row
+  object: R-06
+- subject: P-0027
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0027
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0027
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0027
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0027
+  predicate: has_frame
+  object: P-0027
+- subject: P-0028
+  predicate: part_of_row
+  object: R-06
+- subject: P-0028
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0028
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0028
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0028
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0028
+  predicate: has_frame
+  object: P-0028
+- subject: P-0029
+  predicate: part_of_row
+  object: R-06
+- subject: P-0029
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0029
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0029
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0029
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0029
+  predicate: has_frame
+  object: P-0029
+- subject: P-0030
+  predicate: part_of_row
+  object: R-06
+- subject: P-0030
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0030
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0030
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0030
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0030
+  predicate: has_frame
+  object: P-0030
+- subject: P-0031
+  predicate: part_of_row
+  object: R-07
+- subject: P-0031
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0031
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0031
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0031
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0031
+  predicate: has_frame
+  object: P-0031
+- subject: P-0032
+  predicate: part_of_row
+  object: R-07
+- subject: P-0032
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0032
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0032
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0032
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0032
+  predicate: has_frame
+  object: P-0032
+- subject: P-0033
+  predicate: part_of_row
+  object: R-07
+- subject: P-0033
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0033
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0033
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0033
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0033
+  predicate: has_frame
+  object: P-0033
+- subject: P-0034
+  predicate: part_of_row
+  object: R-07
+- subject: P-0034
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0034
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0034
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0034
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0034
+  predicate: has_frame
+  object: P-0034
+- subject: P-0035
+  predicate: part_of_row
+  object: R-07
+- subject: P-0035
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0035
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0035
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0035
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0035
+  predicate: has_frame
+  object: P-0035
+- subject: P-0036
+  predicate: part_of_row
+  object: R-08
+- subject: P-0036
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0036
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0036
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0036
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0036
+  predicate: has_frame
+  object: P-0036
+- subject: P-0037
+  predicate: part_of_row
+  object: R-08
+- subject: P-0037
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0037
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0037
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0037
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0037
+  predicate: has_frame
+  object: P-0037
+- subject: P-0038
+  predicate: part_of_row
+  object: R-08
+- subject: P-0038
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0038
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0038
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0038
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0038
+  predicate: has_frame
+  object: P-0038
+- subject: P-0039
+  predicate: part_of_row
+  object: R-08
+- subject: P-0039
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0039
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0039
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0039
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0039
+  predicate: has_frame
+  object: P-0039
+- subject: P-0040
+  predicate: part_of_row
+  object: R-08
+- subject: P-0040
+  predicate: belongs_to_string
+  object: S-02
+- subject: P-0040
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: P-0040
+  predicate: protected_by_disconnect
+  object: DS-02
+- subject: P-0040
+  predicate: feeds_inverter
+  object: INV-01
+- subject: P-0040
+  predicate: has_frame
+  object: P-0040
+- subject: S-01
+  predicate: contains_panels
+  object: P-0001..P-0020
+- subject: S-01
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: S-01
+  predicate: isolated_by
+  object: DS-01
+- subject: S-01
+  predicate: feeds_inverter
+  object: INV-01
+- subject: S-02
+  predicate: contains_panels
+  object: P-0021..P-0040
+- subject: S-02
+  predicate: wired_to_combiner
+  object: CB-01
+- subject: S-02
+  predicate: isolated_by
+  object: DS-02
+- subject: S-02
+  predicate: feeds_inverter
+  object: INV-01
+- subject: CB-01
+  predicate: feeds_inverter
+  object: INV-01
+- subject: DS-01
+  predicate: located_at
+  object: CB-01
+- subject: DS-02
+  predicate: located_at
+  object: CB-01
+- subject: SIREN-01
+  predicate: located_at
+  object: CB-01
+- subject: INV-01
+  predicate: exports_to
+  object: grid_off_block
+- subject: zone_array
+  predicate: inside
+  object: zone_block
+- subject: zone_restricted
+  predicate: inside
+  object: zone_block
+- subject: zone_gate
+  predicate: inside
+  object: zone_block
+- subject: zone_no_fly
+  predicate: protects
+  object: INV-01
+- subject: zone_no_fly
+  predicate: protects
+  object: CB-01
+- subject: zone_rover_keepout
+  predicate: restricts
+  object: RV-01
+- subject: zone_drone_corridor
+  predicate: governs
+  object: DR-01
+- subject: TH-01
+  predicate: observes
+  object: zone_array
+- subject: TH-02
+  predicate: observes
+  object: zone_array
+- subject: TH-03
+  predicate: observes
+  object: zone_array
+- subject: TH-04
+  predicate: observes
+  object: zone_array
+- subject: TH-05
+  predicate: observes
+  object: zone_array
+- subject: TH-06
+  predicate: observes
+  object: zone_array
+- subject: RGB-01
+  predicate: observes
+  object: zone_array
+- subject: RGB-02
+  predicate: observes
+  object: zone_array
+- subject: RGB-03
+  predicate: observes
+  object: zone_array
+- subject: RGB-04
+  predicate: observes
+  object: zone_array
+- subject: RGB-05
+  predicate: observes
+  object: zone_array
+- subject: RGB-06
+  predicate: observes
+  object: zone_array
+- subject: LIDAR-01
+  predicate: observes
+  object: zone_restricted
+- subject: RADAR-01
+  predicate: observes
+  object: zone_gate
+- subject: WX-01
+  predicate: measures
+  object: site_environment
+- subject: INV-01
+  predicate: emits_telemetry
+  object: inverter_telemetry
+- subject: RV-01
+  predicate: docked_at
+  object: rover_dock_south_west
+- subject: RV-01
+  predicate: operates_in
+  object: zone_block
+- subject: RV-01
+  predicate: uses_aisles
+  object: array_aisles
+- subject: RV-01
+  predicate: can_act_on
+  object: DS-01
+- subject: RV-01
+  predicate: can_act_on
+  object: DS-02
+- subject: DR-01
+  predicate: docked_at
+  object: drone_dock_north_east
+- subject: DR-01
+  predicate: operates_in
+  object: zone_drone_corridor
+- subject: DR-01
+  predicate: cannot_enter
+  object: zone_no_fly
