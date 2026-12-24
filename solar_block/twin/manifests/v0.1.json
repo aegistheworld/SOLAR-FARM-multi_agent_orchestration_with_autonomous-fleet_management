@@ -1,0 +1,52 @@
+{
+  "manifest_version": "1.0",
+  "site_id": "SOLAR-BLK-01",
+  "twin_version": "v0.1",
+  "previous_twin_version": null,
+  "spec_version": "v0.1",
+  "spec_hash": "faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da",
+  "generated_at": "2026-12-24T16:09:46.942887+00:00",
+  "artifact_count": 8,
+  "artifacts": [
+    {
+      "path": "config/frames.yaml",
+      "sha256": "9ef9c34d1298986edb0a4e828ebe303d4bf4fe46dc7f298d9e3b76d252ffab06",
+      "size_bytes": 10894
+    },
+    {
+      "path": "config/ontology.yaml",
+      "sha256": "30e4a83a26ec3e062ea2ff30fd224010b78cf91e4f5d63e0a3de9127c80a0730",
+      "size_bytes": 26123
+    },
+    {
+      "path": "config/panel_registry.yaml",
+      "sha256": "6ade62ffc1d7dc659529a3ced90d03eda878594eec3244d51f13ff80f03d71e4",
+      "size_bytes": 10094
+    },
+    {
+      "path": "config/panel_baselines.json",
+      "sha256": "a8afa3d62d775788d272e2fc4693bb63691cf4ad4b49f11c96155c42c81290a2",
+      "size_bytes": 39054
+    },
+    {
+      "path": "assets/solar_block.usda",
+      "sha256": "9e95b2d70b156c1f18d5596cba7bf3718eb2e2e3c112db871b429fa33df20120",
+      "size_bytes": 64689
+    },
+    {
+      "path": "assets/solar_block.xml",
+      "sha256": "bebb505532e560c6254c7538c1f22eeccd879e3b2e1ca07a65dbea4c721e854b",
+      "size_bytes": 19907
+    },
+    {
+      "path": "twin/tf2_tree.json",
+      "sha256": "f8c2641778c2f5136d40945722dcf523970b279f3a82d2e0c7d07a6075d677d9",
+      "size_bytes": 48348
+    },
+    {
+      "path": "twin/tf2_transforms.jsonl",
+      "sha256": "16ae17449c621e793a41d7adaa524a52302dfe6b8289dd81b2f93adbe63bea5c",
+      "size_bytes": 13176
+    }
+  ]
+}
