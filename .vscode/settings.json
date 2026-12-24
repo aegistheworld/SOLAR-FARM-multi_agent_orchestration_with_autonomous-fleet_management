@@ -2,5 +2,6 @@
   "python.defaultInterpreterPath": "${workspaceFolder}/.pixi/envs/default/bin/python",
   "python.analysis.extraPaths": [
     "${workspaceFolder}/.pixi/envs/default/lib/python3.14/site-packages"
-  ]
+  ],
+  "python-envs.defaultEnvManager": "ms-python.python:system"
 }
