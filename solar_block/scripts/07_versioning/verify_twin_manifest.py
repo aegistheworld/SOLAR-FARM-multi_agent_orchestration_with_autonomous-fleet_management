@@ -21,7 +21,7 @@ import yaml
 # --------------------------------------------------------------------------
 # paths — root is the parent of the scripts folder, so this works from anywhere
 # --------------------------------------------------------------------------
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "config" / "site_spec.yaml").exists())
 
 SPEC = ROOT / "config" / "site_spec.yaml"
 LOCK = ROOT / "config" / "site_spec.lock"

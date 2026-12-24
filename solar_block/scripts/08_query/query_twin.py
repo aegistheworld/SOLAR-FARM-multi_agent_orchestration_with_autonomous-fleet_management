@@ -35,7 +35,7 @@ import yaml
 # paths — the project root is the parent of this scripts/ folder, so the
 # script runs from anywhere
 # --------------------------------------------------------------------------
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "config" / "site_spec.yaml").exists())
 
 SPEC = ROOT / "config" / "site_spec.yaml"             # the locked source of truth
 LOCK = ROOT / "config" / "site_spec.lock"             # hash + version recorded at lock time

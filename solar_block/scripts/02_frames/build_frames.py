@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 
 # --- PATHS --------------------------------------------------
 # ROOT is project root, so this script works from anywhere.
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "config" / "site_spec.yaml").exists())
 SPEC_PATH    = ROOT / "config/site_spec.yaml"
 LOCK_PATH    = ROOT / "config/site_spec.lock"
 FRAMES_PATH  = ROOT / "config/frames.yaml"

@@ -35,7 +35,7 @@ import yaml
 # paths — the project root is the parent of the scripts/ folder, so this
 # runs from anywhere
 # --------------------------------------------------------------------------
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "config" / "site_spec.yaml").exists())
 SCRIPTS_DIR = Path(__file__).resolve().parent
 
 SPEC = ROOT / "config" / "site_spec.yaml"
