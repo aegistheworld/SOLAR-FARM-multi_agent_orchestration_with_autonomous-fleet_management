@@ -3,7 +3,7 @@
 
 sim_id: SOLAR-SIM-01
 site_id: SOLAR-BLK-01
-version: v0.5
+version: v0.6
 
 # The twin state this simulation is built against
 twin:
@@ -80,6 +80,12 @@ radar_sim:
     - {range_m: 18.0, azimuth_deg: -22.0, range_rate_mps: 0.0}
     - {range_m: 35.0, azimuth_deg: 9.0, range_rate_mps: 0.0}
     - {range_m: 62.0, azimuth_deg: -4.0, range_rate_mps: 0.0}
+
+# Inverter electrical model (design defaults) — channels come from the spec intrinsics
+inverter_sim:
+  string_voltage_v: 800.0           # nominal DC string voltage
+  nominal_efficiency_pct: 97.0      # DC → AC conversion efficiency
+  temp_rise_c_at_full_load: 18.0    # inverter heating above ambient at full load
 
 # How the intruder behaves (for radar + truth)
 intruder:
