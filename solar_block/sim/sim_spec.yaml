@@ -1,0 +1,100 @@
+# sim_spec.yaml — what the simulation runs, when, and what is injected.
+# Locked on its own (sim/sim_spec.lock). Code reads values from here, never copies them.
+
+sim_id: SOLAR-SIM-01
+site_id: SOLAR-BLK-01
+version: v0.1
+
+# The twin state this simulation is built against
+twin:
+  spec_version: v0.2
+  spec_hash: d66a797d33a714451d7fda4ba056ba07aa0efe049b066d71bd0b941827a5d2aa
+
+# Sim timeline: hour-of-day on the baseline-curve day (anchors 06:00 … 21:00)
+clock:
+  start_hour: "09:00"   # sim time 0 = 09:00
+  duration_s: 1800      # 30-minute window: 09:00 → 09:30
+  tick_s: 1             # 1 tick = 1 second
+
+seed: 20261225          # every random draw is seeded from this
+
+# Seconds between samples for each stream
+sampling_interval_s:
+  thermal: 60
+  rgb: 60
+  lidar: 30
+  radar: 1
+  weather: 1
+  inverter_telemetry: 1
+
+# Environment inputs the streams are generated from (design defaults)
+environment:
+  curve_source: config/panel_baselines.json   # ambient_c + irradiance_w_m2 anchors by hour
+  interpolation: piecewise_linear
+  wind_speed_ms: 4.0
+  wind_direction_deg: 225.0
+  humidity_pct: 40.0
+
+# Noise rules that the site spec does not fully define
+noise:
+  inverter_telemetry:
+    mode: relative_pct      # noise = value * N(0, sigma_pct/100)
+    sigma_pct: 1.0
+
+# How each fault class looks — all values are × severity (0..1)
+fault_signatures:
+  hotspot:
+    delta_temp_c: 20.0      # local hot patch
+    area_frac: 0.10         # share of the panel area affected
+  dust:
+    delta_temp_c: -4.0      # soiling cools the panel slightly
+    power_loss_pct: 15.0    # soiling loss
+    area_frac: 1.0
+  shadow:
+    delta_temp_c: -8.0
+    power_loss_pct: 10.0    # shading loss
+    area_frac: 0.5
+  defect:
+    delta_temp_c: 12.0
+    power_loss_pct: 5.0
+    area_frac: 0.12
+
+# How the intruder behaves (for radar + truth)
+intruder:
+  approach_from_m: 40.0     # starts this far from GATE-01
+  approach_speed_mps: 1.4
+
+# Injected events — start_s / duration_s are seconds after sim time 0
+# classes: hotspot | dust | shadow | defect | intruder
+scenarios:
+  - id: EV-001
+    class: hotspot
+    panel: P-0021
+    start_s: 300
+    duration_s: 300
+    severity: 0.8
+  - id: EV-002
+    class: dust
+    panel: P-0012
+    start_s: 600
+    duration_s: 300
+    severity: 0.6
+  - id: EV-003
+    class: shadow
+    panel: P-0003
+    start_s: 900
+    duration_s: 300
+    severity: 0.5
+  - id: EV-004
+    class: defect
+    panel: P-0035
+    start_s: 1200
+    duration_s: 300
+    severity: 0.9
+  - id: EV-005
+    class: intruder
+    object: person
+    target: GATE-01
+    start_s: 1500
+    duration_s: 120
+    severity: 1.0
