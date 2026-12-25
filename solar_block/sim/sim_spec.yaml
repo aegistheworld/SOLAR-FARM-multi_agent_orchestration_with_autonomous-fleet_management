@@ -3,7 +3,7 @@
 
 sim_id: SOLAR-SIM-01
 site_id: SOLAR-BLK-01
-version: v0.2
+version: v0.5
 
 # The twin state this simulation is built against
 twin:
@@ -69,10 +69,23 @@ rgb_appearance:
     defect: [70, 50, 35]
     hotspot: null               # a hot spot is thermal-only — invisible in RGB
 
+# LiDAR beam grid — how many rays the simulated scan fires (design defaults)
+lidar_sim:
+  azimuth_step_deg: 1.0      # 360 rays around the full circle
+  elevation_step_deg: 1.0    # 30° vertical FOV → ~30 elevation layers
+
+# Radar — fixed reflectors in its view (design defaults); noise comes from the spec
+radar_sim:
+  static_clutter:
+    - {range_m: 18.0, azimuth_deg: -22.0, range_rate_mps: 0.0}
+    - {range_m: 35.0, azimuth_deg: 9.0, range_rate_mps: 0.0}
+    - {range_m: 62.0, azimuth_deg: -4.0, range_rate_mps: 0.0}
+
 # How the intruder behaves (for radar + truth)
 intruder:
   approach_from_m: 40.0     # starts this far from GATE-01
   approach_speed_mps: 1.4
+  approach_side: inside     # start on the block side of the gate and walk toward i
 
 # Injected events — start_s / duration_s are seconds after sim time 0
 # classes: hotspot | dust | shadow | defect | intruder

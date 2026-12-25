@@ -1,2 +1,5 @@
 {"event": "locked", "sim_id": "SOLAR-SIM-01", "version": "v0.1", "hash": "2c782dfb0abec84dfe7d1cd81fee76496d5bd7dbe8acdc13d77d68cab1dd41c0", "at": "2026-12-25T12:02:11.615023+00:00"}
 {"event": "locked", "sim_id": "SOLAR-SIM-01", "version": "v0.2", "hash": "be7a5fa83de80f086391901b3f5203c5ee8de1e7e09c1695d51d2f38abeabfc6", "at": "2026-12-25T17:03:03.747261+00:00"}
+{"event": "locked", "sim_id": "SOLAR-SIM-01", "version": "v0.3", "hash": "6b47538eca6bc0eaa642494197e95f206b020fa7c4a1cffc5f85f4069060061a", "at": "2026-12-25T18:26:10.668000+00:00"}
+{"event": "locked", "sim_id": "SOLAR-SIM-01", "version": "v0.4", "hash": "3b92610952618963996500fa427b65422e230a390f15bb1b9568abc9be3f6723", "at": "2026-12-25T19:00:26.636052+00:00"}
+{"event": "locked", "sim_id": "SOLAR-SIM-01", "version": "v0.5", "hash": "32fa71ce0bbb3de8528a894a24818aa8b0bd9db12f437e954e4fefdb1c5799aa", "at": "2026-12-25T19:10:39.174349+00:00"}

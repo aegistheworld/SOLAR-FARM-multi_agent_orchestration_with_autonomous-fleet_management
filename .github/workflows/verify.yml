@@ -49,5 +49,8 @@ jobs:
 
       - run: python solar_block/scripts/13_sim_rgb/build_rgb_stream.py
 
+      - run: python solar_block/scripts/13_sim_rgb/build_lidar_stream.py
+      - run: python solar_block/scripts/14_sim_lidar_radar/build_radar_stream.py
+
       # 4. Run every verify_*.py through the single entry point
       - run: python tests/run_all.py
