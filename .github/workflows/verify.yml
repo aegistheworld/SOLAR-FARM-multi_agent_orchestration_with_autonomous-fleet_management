@@ -40,8 +40,12 @@ jobs:
           cache: "pip"
           cache-dependency-path: tests/requirements.txt
 
-      # 3. Only the few packages the verifiers import — no ROS, no pixi
+            # 3. Install only the few packages the tests import (no ROS, no pixi)
       - run: pip install -r tests/requirements.txt
+
+      # 3b. Regenerate the git-ignored simulated streams (deterministic from sim spec + seed)
+      #     so the stream tests have data on a fresh clone
+      - run: python solar_block/scripts/12_sim_thermal/build_thermal_stream.py
 
       # 4. Run every verify_*.py through the single entry point
       - run: python tests/run_all.py
