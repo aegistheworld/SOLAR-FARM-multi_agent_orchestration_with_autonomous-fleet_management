@@ -1,0 +1,47 @@
+# .github/workflows/verify.yml — runs the whole test suite on every push to main
+
+name: verify
+
+# When it runs
+on:
+  push:
+    branches: [main]
+    paths:                 # only when code / data / tests change — docs-only pushes cost nothing
+      - "solar_block/**"
+      - "tests/**"
+      - ".github/workflows/**"
+  pull_request:
+  workflow_dispatch:       # manual "Run workflow" button in the Actions tab
+
+# A new push cancels a run that is still going (saves minutes)
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+# The job only reads the repo
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    # Ubuntu 2-core: $0.006/min — the $12/month Free allowance is ~2,000 minutes.
+    # Never macos runners here — they cost ~10x more per minute.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10   # hard cap so a hung job can't burn minutes
+
+    steps:
+      # 1. Pull the code
+      - uses: actions/checkout@v4
+
+      # 2. Python + pip cache
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: tests/requirements.txt
+
+      # 3. Only the few packages the verifiers import — no ROS, no pixi
+      - run: pip install -r tests/requirements.txt
+
+      # 4. Run every verify_*.py through the single entry point
+      - run: python tests/run_all.py
