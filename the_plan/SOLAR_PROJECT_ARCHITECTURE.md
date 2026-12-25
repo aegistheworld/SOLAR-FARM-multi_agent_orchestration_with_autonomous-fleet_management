@@ -243,6 +243,7 @@ In MuJoCo the rover and drone are bodies at their dock poses — no wheels, no j
 ### 12. Twin boundary — static truth vs live state
 
 The twin is *what the site is supposed to be*. Live state (temperature, position, dust, history) belongs to the world model. If the agent writes live state into the twin, you lose the difference between "known" and "expected".
+- **Twin vs world model:** the twin is static truth (design — what the site is supposed to be, versioned and locked). The world model is live state (what is true now). Live state is never written into the twin; design changes go through spec relock → rebuild → new twin version.
 
 ### 13. Physical sanity checks in the spec verify
 
