@@ -41,6 +41,7 @@ LOCK = ROOT / "config" / "site_spec.lock"   # hash + version recorded at lock ti
 # Order is fixed so manifests diff cleanly.
 ARTIFACTS = [
     "config/frames.yaml",
+    "config/coverage_map.yaml",
     "config/ontology.yaml",
     "config/panel_registry.yaml",
     "config/panel_baselines.json",

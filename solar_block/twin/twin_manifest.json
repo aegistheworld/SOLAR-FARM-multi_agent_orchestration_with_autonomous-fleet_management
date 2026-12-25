@@ -1,17 +1,22 @@
 {
   "manifest_version": "1.0",
   "site_id": "SOLAR-BLK-01",
-  "twin_version": "v0.2",
-  "previous_twin_version": "v0.1",
+  "twin_version": "v0.3",
+  "previous_twin_version": "v0.2",
   "spec_version": "v0.2",
   "spec_hash": "d66a797d33a714451d7fda4ba056ba07aa0efe049b066d71bd0b941827a5d2aa",
-  "generated_at": "2026-12-25T05:21:28.947745+00:00",
-  "artifact_count": 8,
+  "generated_at": "2026-12-25T06:05:59.928867+00:00",
+  "artifact_count": 9,
   "artifacts": [
     {
       "path": "config/frames.yaml",
       "sha256": "9b7e7be4825cdf95fb9e623acd636bd720b48b294038ead5c01bc3d7f5bb1c6c",
       "size_bytes": 10894
+    },
+    {
+      "path": "config/coverage_map.yaml",
+      "sha256": "84c02e97128cc40bd0fadec4f106e571af44ff22463ae59c1096530705e7abc0",
+      "size_bytes": 16644
     },
     {
       "path": "config/ontology.yaml",
