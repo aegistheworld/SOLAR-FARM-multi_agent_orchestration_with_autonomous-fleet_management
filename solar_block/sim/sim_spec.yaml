@@ -3,7 +3,7 @@
 
 sim_id: SOLAR-SIM-01
 site_id: SOLAR-BLK-01
-version: v0.1
+version: v0.2
 
 # The twin state this simulation is built against
 twin:
@@ -58,6 +58,16 @@ fault_signatures:
     delta_temp_c: 12.0
     power_loss_pct: 5.0
     area_frac: 0.12
+
+# How the RGB stream paints the scene (channels 0-255) — design defaults
+rgb_appearance:
+  ground_rgb: [128, 120, 100]   # gravel around the panels
+  panel_rgb: [25, 35, 70]       # clean panel glass
+  fault_tint:                   # blend α = severity → colour × (1-α) + tint × α
+    dust: [170, 160, 140]
+    shadow: [10, 12, 20]
+    defect: [70, 50, 35]
+    hotspot: null               # a hot spot is thermal-only — invisible in RGB
 
 # How the intruder behaves (for radar + truth)
 intruder:
