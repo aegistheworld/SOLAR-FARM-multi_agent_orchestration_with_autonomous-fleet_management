@@ -17,7 +17,7 @@ from pathlib import Path
 import yaml
 
 # --- locate the project root from this file's own path (works at any folder depth) ---
-ROOT = next(p for p in Path(__file__).resolve().parents if (p / "config" / "site_spec.yaml").exists())
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "solar_block" / "config" / "site_spec.yaml").exists()) / "solar_block"
 SPEC_PATH = ROOT / "config" / "site_spec.yaml"
 LOCK_PATH = ROOT / "config" / "site_spec.lock"
 

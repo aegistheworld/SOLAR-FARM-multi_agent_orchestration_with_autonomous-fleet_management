@@ -18,7 +18,7 @@ from pathlib import Path
 # --- PATHS --------------------------------------------------
 # ROOT is the project root (one level up from scripts/), so
 # this script works no matter which folder you run it from.
-ROOT = next(p for p in Path(__file__).resolve().parents if (p / "config" / "site_spec.yaml").exists())
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "solar_block" / "config" / "site_spec.yaml").exists()) / "solar_block"
 SPEC_PATH      = ROOT / "config/site_spec.yaml"
 LOCK_PATH      = ROOT / "config/site_spec.lock"
 REGISTRY_PATH  = ROOT / "config/panel_registry.yaml"

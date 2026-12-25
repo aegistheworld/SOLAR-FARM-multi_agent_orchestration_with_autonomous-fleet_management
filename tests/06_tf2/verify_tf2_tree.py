@@ -19,7 +19,7 @@ from pathlib import Path
 # --- PATHS --------------------------------------------------
 # ROOT = project root (one level above scripts/), so this
 # works from any folder.
-ROOT = next(p for p in Path(__file__).resolve().parents if (p / "config" / "site_spec.yaml").exists())
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "solar_block" / "config" / "site_spec.yaml").exists()) / "solar_block"
 SPEC_PATH       = ROOT / "config/site_spec.yaml"
 LOCK_PATH       = ROOT / "config/site_spec.lock"
 FRAMES_PATH     = ROOT / "config/frames.yaml"

@@ -30,18 +30,18 @@ SCRIPTS = ROOT / "scripts"
 
 # Every build is followed by its verifier, in the order the artifacts depend on each other.
 STEPS = [
-    ("01_spec/build_panel_registry.py", "01_spec/verify_artifacts.py"),
-    ("02_frames/build_frames.py", "02_frames/verify_frames.py"),
-    ("03_ontology/build_ontology.py", "03_ontology/verify_ontology.py"),
-    ("04_scenes/build_usd_scene.py", "04_scenes/verify_usd_scene.py"),
-    ("04_scenes/build_mujoco_scene.py", "04_scenes/verify_mujoco_scene.py"),
-    ("06_tf2/build_tf2_tree.py", "06_tf2/verify_tf2_tree.py"),
-    ("07_versioning/build_twin_manifest.py", "07_versioning/verify_twin_manifest.py"),
+    ("01_spec/build_panel_registry.py", "../../tests/01_spec/verify_artifacts.py"),
+    ("02_frames/build_frames.py", "../../tests/02_frames/verify_frames.py"),
+    ("03_ontology/build_ontology.py", "../../tests/03_ontology/verify_ontology.py"),
+    ("04_scenes/build_usd_scene.py", "../../tests/04_scenes/verify_usd_scene.py"),
+    ("04_scenes/build_mujoco_scene.py", "../../tests/04_scenes/verify_mujoco_scene.py"),
+    ("06_tf2/build_tf2_tree.py", "../../tests/06_tf2/verify_tf2_tree.py"),
+    ("07_versioning/build_twin_manifest.py", "../../tests/07_versioning/verify_twin_manifest.py"),
 ]
 
 # Gates that bracket the rebuild: first the lock, last the query check.
-FIRST = "01_spec/verify_lock.py"
-LAST = "08_query/verify_twin_query.py"
+FIRST = "../../tests/01_spec/verify_lock.py"
+LAST = "../../tests/08_query/verify_twin_query.py"
 
 
 def run(rel: str) -> None:

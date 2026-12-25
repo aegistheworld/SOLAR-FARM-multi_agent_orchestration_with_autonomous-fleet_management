@@ -21,7 +21,7 @@ import yaml
 # --------------------------------------------------------------------------
 # paths — root is the parent of the scripts folder, so this works from anywhere
 # --------------------------------------------------------------------------
-ROOT = next(p for p in Path(__file__).resolve().parents if (p / "config" / "site_spec.yaml").exists())
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "solar_block" / "config" / "site_spec.yaml").exists()) / "solar_block"
 
 SPEC = ROOT / "config" / "site_spec.yaml"
 LOCK = ROOT / "config" / "site_spec.lock"
@@ -33,7 +33,7 @@ SNAPSHOTS = ROOT / "twin" / "manifests"
 # share the artifact list with the build script so the two can never disagree
 # about which files make up one twin version
 # --------------------------------------------------------------------------
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(ROOT / "scripts" / "07_versioning"))
 import build_twin_manifest as btm  # noqa: E402
 
 # twin versions look like v0.1, v0.2, v0.10 …
