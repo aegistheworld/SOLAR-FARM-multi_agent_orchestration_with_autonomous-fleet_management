@@ -1,7 +1,7 @@
 site_id: SOLAR-BLK-01
 site_name: Practice Solar Block 01
 site_type: utility_pv_single_inverter
-version: v0.1
+version: v0.2
 status: locked
 capture_method: synthetic
 units:
@@ -157,6 +157,101 @@ sensors:
   inverter_telemetry:
   - INV-01
   pole_height_m: 6.0
+  intrinsics:
+    thermal:
+      resolution_px:
+      - 640
+      - 512
+      hfov_deg: 45.0
+      vfov_deg: 36.67
+      frame_rate_hz: 30.0
+      range_m:
+      - 0.5
+      - 80.0
+      temperature_range_c:
+      - -20.0
+      - 150.0
+      accuracy_c: 2.0
+      netd_mk: 50.0
+      emissivity: 0.95
+      noise:
+        sigma_c: 0.5
+    rgb:
+      resolution_px:
+      - 1920
+      - 1080
+      hfov_deg: 60.0
+      vfov_deg: 35.99
+      frame_rate_hz: 30.0
+      range_m:
+      - 0.5
+      - 60.0
+      noise:
+        sigma_luma: 2.0
+    lidar:
+      hfov_deg: 360.0
+      vfov_deg: 30.0
+      range_m:
+      - 0.2
+      - 100.0
+      update_rate_hz: 10.0
+      points_per_second: 300000
+      noise:
+        sigma_range_m: 0.02
+    radar:
+      hfov_deg: 120.0
+      vfov_deg: 30.0
+      range_m:
+      - 0.5
+      - 200.0
+      update_rate_hz: 20.0
+      noise:
+        sigma_range_m: 0.1
+        sigma_azimuth_deg: 0.5
+    weather:
+      update_rate_hz: 1.0
+      channels:
+        irradiance_wm2:
+          range:
+          - 0.0
+          - 1400.0
+          accuracy_pct: 5.0
+          noise_sigma: 5.0
+        air_temperature_c:
+          range:
+          - -20.0
+          - 60.0
+          accuracy_c: 0.5
+          noise_sigma: 0.2
+        wind_speed_ms:
+          range:
+          - 0.0
+          - 50.0
+          accuracy_ms: 0.5
+          noise_sigma: 0.2
+        wind_direction_deg:
+          range:
+          - 0.0
+          - 360.0
+          accuracy_deg: 5.0
+          noise_sigma: 2.0
+        humidity_pct:
+          range:
+          - 0.0
+          - 100.0
+          accuracy_pct: 3.0
+          noise_sigma: 1.0
+    inverter_telemetry:
+      update_rate_hz: 1.0
+      accuracy_pct: 1.0
+      channels:
+      - dc_power_w
+      - ac_power_w
+      - dc_voltage_v
+      - dc_current_a
+      - string_current_a
+      - efficiency_pct
+      - inverter_temp_c
 robots:
   rover:
     id: RV-01
@@ -198,8 +293,8 @@ naming:
   drone: DR-%02d
   zone_prefix: zone_
 versioning:
-  twin_version: v0.1
-  spec_hash: faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da
+  twin_version: v0.2
+  spec_hash: d66a797d33a714451d7fda4ba056ba07aa0efe049b066d71bd0b941827a5d2aa
   capture_date: null
   diff_from_prev: null
   publish_state: locked

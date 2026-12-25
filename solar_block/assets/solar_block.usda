@@ -5,10 +5,10 @@
     upAxis = "Z"
     customLayerData = {
         string site_id = "SOLAR-BLK-01"
-        string spec_version = "v0.1"
-        string spec_hash = "faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da"
-        string twin_version = "v0.1"
-        string generated_at = "2026-12-23T18:32:45.929992+00:00"
+        string spec_version = "v0.2"
+        string spec_hash = "d66a797d33a714451d7fda4ba056ba07aa0efe049b066d71bd0b941827a5d2aa"
+        string twin_version = "v0.2"
+        string generated_at = "2026-12-25T05:21:28.584056+00:00"
     }
 )
 

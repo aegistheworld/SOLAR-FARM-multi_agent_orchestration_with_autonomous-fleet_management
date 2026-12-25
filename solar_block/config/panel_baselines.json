@@ -1,7 +1,7 @@
 {
   "site_id": "SOLAR-BLK-01",
-  "spec_hash": "faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da",
-  "generated_at": "2026-12-23T06:09:03.903167+00:00",
+  "spec_hash": "d66a797d33a714451d7fda4ba056ba07aa0efe049b066d71bd0b941827a5d2aa",
+  "generated_at": "2026-12-25T05:21:28.290306+00:00",
   "model": "T_panel = T_ambient + (irradiance/1000) * 25",
   "note": "initial prior \u2014 refined by learned_dynamics after real observations",
   "baselines": {

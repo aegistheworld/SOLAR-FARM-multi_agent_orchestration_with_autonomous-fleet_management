@@ -8,3 +8,10 @@
 {"event": "usd_scene_built", "spec_hash": "faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da", "usd_path": "assets/solar_block.usda", "frame_count": 77, "at": "2026-12-23T18:32:45.930747+00:00"}
 {"event": "mujoco_scene_built", "spec_hash": "faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da", "xml_path": "assets/solar_block.xml", "frame_count": 77, "at": "2026-12-23T19:06:51.988990+00:00"}
 {"event": "tf2_tree_built", "spec_hash": "faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da", "frame_count": 77, "static_count": 74, "dynamic_count": 2, "at": "2026-12-23T19:31:28.173325+00:00"}
+{"event": "relock", "from_version": "v0.1", "to_version": "v0.2", "from_hash": "faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da", "to_hash": "d66a797d33a714451d7fda4ba056ba07aa0efe049b066d71bd0b941827a5d2aa", "at": "2026-12-25T05:12:40.933354+00:00"}
+{"event": "panel_registry_built", "spec_hash": "d66a797d33a714451d7fda4ba056ba07aa0efe049b066d71bd0b941827a5d2aa", "panel_count": 40, "at": "2026-12-25T05:21:28.294011+00:00"}
+{"event": "frames_built", "spec_hash": "d66a797d33a714451d7fda4ba056ba07aa0efe049b066d71bd0b941827a5d2aa", "frame_count": 77, "at": "2026-12-25T05:21:28.365008+00:00"}
+{"event": "ontology_built", "spec_hash": "d66a797d33a714451d7fda4ba056ba07aa0efe049b066d71bd0b941827a5d2aa", "relationship_count": 284, "zone_count": 7, "at": "2026-12-25T05:21:28.462859+00:00"}
+{"event": "usd_scene_built", "spec_hash": "d66a797d33a714451d7fda4ba056ba07aa0efe049b066d71bd0b941827a5d2aa", "usd_path": "assets/solar_block.usda", "frame_count": 77, "at": "2026-12-25T05:21:28.586791+00:00"}
+{"event": "mujoco_scene_built", "spec_hash": "d66a797d33a714451d7fda4ba056ba07aa0efe049b066d71bd0b941827a5d2aa", "xml_path": "assets/solar_block.xml", "frame_count": 77, "at": "2026-12-25T05:21:28.714183+00:00"}
+{"event": "tf2_tree_built", "spec_hash": "d66a797d33a714451d7fda4ba056ba07aa0efe049b066d71bd0b941827a5d2aa", "frame_count": 77, "static_count": 74, "dynamic_count": 2, "at": "2026-12-25T05:21:28.855643+00:00"}

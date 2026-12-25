@@ -1,6 +1,6 @@
 <mujoco model="solar_block">
   <!-- Generated from locked site_spec.yaml + frames.yaml -->
-  <!-- site_id=SOLAR-BLK-01 spec_hash=faafebc57ba3c68d50e58a077f45cc76784d55a694e77b51d7443eb4be80f0da -->
+  <!-- site_id=SOLAR-BLK-01 spec_hash=d66a797d33a714451d7fda4ba056ba07aa0efe049b066d71bd0b941827a5d2aa -->
 
   <!-- Compiler: angles in degrees (matches frames.yaml RPY), auto limits -->
   <compiler angle="degree" autolimits="true"/>
