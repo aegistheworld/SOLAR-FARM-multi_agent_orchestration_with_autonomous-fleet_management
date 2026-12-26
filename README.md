@@ -247,3 +247,5 @@ The twin is *what the site is supposed to be*. Live state (temperature, position
 ### 13. Physical sanity checks in the spec verify
 
 The lock stops changes, not a typo made on day one: row spacing vs array size, string panel count vs string capacity, gate width vs rover width — a small physical sanity check in the spec verify.
+
+![alt text](<samples/transform+sensor publish.png>)
