@@ -131,13 +131,20 @@ def main() -> None:
         fail(f"clean windows {header['clean_windows']} != expected {want}")
     ok(f"clean windows exact: {want}")
 
-    # --- 7) no overlapping event windows ---
-    prev = 0
-    for s, e in spans:
-        if s < prev:
-            fail("overlapping truth windows")
-        prev = e
-    ok("no overlapping event windows")
+    # --- 7) overlaps allowed only across different panels (never two intruders) ---
+    last_end = {}
+    intruder_end = 0
+    for rec in sorted(events, key=lambda r: int(r["start_s"])):
+        if rec["class"] == "intruder":
+            if int(rec["start_s"]) < intruder_end:
+                fail("overlapping intruder windows in truth")
+            intruder_end = int(rec["end_s"])
+        else:
+            pid = rec["panel"]
+            if int(rec["start_s"]) < last_end.get(pid, 0):
+                fail(f"overlapping truth windows on panel {pid}")
+            last_end[pid] = int(rec["end_s"])
+    ok("overlaps exist only across different panels")
 
     # --- final line ---
     print(f"\n✔ TRUTH VERIFIED — {spec['sim_id']} {spec['version']} · {len(events)} events "

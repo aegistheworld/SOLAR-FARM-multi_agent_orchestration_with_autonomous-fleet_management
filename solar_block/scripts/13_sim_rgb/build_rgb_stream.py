@@ -219,6 +219,8 @@ def main() -> None:
         "tick_s": clock.tick_s, "interval_s": interval,
         "cameras": renderer.cams, "ticks": [int(t) for t in ticks],
         "frame_count": len(frames),
+        "truth_hash": th.truth_file_hash(),
+        "dataset_fingerprint": th.dataset_fingerprint(sim_spec, sim_lock["hash"]),
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
     INDEX.write_text("\n".join([json.dumps(header)] + [json.dumps(x) for x in frames]) + "\n")

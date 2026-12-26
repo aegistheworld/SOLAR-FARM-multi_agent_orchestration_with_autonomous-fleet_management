@@ -44,7 +44,7 @@ def main() -> None:
     # --- 2) topic contract: one unique topic per sensor, derived from the spec ids ---
     ctx = th.load_inputs()
     site_spec, clock = ctx["site_spec"], ctx["clock"]
-    topics = ps.topic_names(site_spec)
+    topics = ps.topic_names(site_spec, ctx["sim_spec"])
     s = site_spec["sensors"]
     n_sensors = sum(len(s[k]) for k in ("thermal", "rgb", "lidar", "radar",
                                         "weather", "inverter_telemetry"))
@@ -61,13 +61,13 @@ def main() -> None:
         fail("a topic name is not ROS-legal (only alphanumerics, '_', '/')")
     ok(f"{len(topics)} sensor topics — unique, spec-derived, /solar/sensors/…")
 
-    # --- 2b) the LiDAR cloud must be labelled in the world frame, not a sensor frame ---
-    src = (ROOT / "scripts" / "16_sim_publish" / "publish_streams.py").read_text()
-    if 'msg.header.frame_id = "site_enu"' not in src:
-        fail("lidar PointCloud must be labelled with the world frame site_enu")
-    if "site_enu" not in ctx["poses"]:
-        fail("site_enu frame is missing from frames")
-    ok("PointCloud2 is labelled in site_enu (world frame)")
+    # --- 2b) the LiDAR cloud is labelled in the world frame (from the stream contract) ---
+    sc = ctx["sim_spec"]["stream_contract"]
+    if sc["streams"]["lidar"]["frame"] != "world":
+        fail("stream_contract.streams.lidar.frame must be 'world' (points are world coords)")
+    if sc["world_frame"] not in ctx["poses"]:
+        fail(f"world_frame {sc['world_frame']} is missing from frames")
+    ok(f"PointCloud2 is labelled in the world frame ({sc['world_frame']}) via the stream contract")
 
     # --- 3) /clock mapping: seconds since midnight = start_hour×3600 + tick × tick_s ---
     if ps.stamp_seconds(clock, 0) != clock.start_hour * 3600.0:

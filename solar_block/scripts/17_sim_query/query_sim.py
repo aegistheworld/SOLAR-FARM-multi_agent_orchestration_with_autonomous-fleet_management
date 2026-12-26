@@ -63,7 +63,9 @@ class SimQuery:
 
         # --- load every stream file and refuse stale headers ---
         self.data = {}
-        for fam, (sub, fname) in STREAM_FILES.items():
+        sc = self.sim_spec["stream_contract"]["streams"]
+        stream_files = {fam: (c["dir"], c["index"]) for fam, c in sc.items()}
+        for fam, (sub, fname) in stream_files.items():
             p = OUT / sub / fname
             if not p.exists():
                 abort(f"missing stream file {p.relative_to(ROOT)} — build the streams first")
@@ -72,6 +74,12 @@ class SimQuery:
             if header.get("sim_spec_hash") != self.sim_lock["hash"]:
                 abort(f"{sub}/{fname}: header sim hash != lock (stale stream)")
             self.data[fam] = (header, rows)
+
+        # --- the streams must encode the current truth file (truth_hash) ---
+        self.truth_hash = th.truth_file_hash()
+        for fam, (header, _rows) in self.data.items():
+            if header.get("truth_hash") != self.truth_hash:
+                abort(f"{fam}: header truth_hash != sim/truth/truth.jsonl (stale stream)")
 
         # --- per-tick lookups ---
         self.frames_by_tick = {}
@@ -123,6 +131,11 @@ class SimQuery:
                         "panel": e.get("panel"), "signature": e["signature"]}
                        for e in self.events_at(tick)],
             "streams": streams,
+            "degradations": [d for d in self.sim_spec.get("degradations", [])
+                    if int(d["start_s"]) <= tick * self.clock.tick_s
+                    < int(d["start_s"]) + int(d["duration_s"])],
+            "dataset_fingerprint": th.dataset_fingerprint(self.sim_spec, self.sim_lock["hash"]),
+            "truth_hash": self.truth_hash,
         }
 
     # ---------- query 2: what one camera saw of one panel ----------

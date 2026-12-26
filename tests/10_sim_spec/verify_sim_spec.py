@@ -12,7 +12,7 @@ ROOT = next(p for p in Path(__file__).resolve().parents
             if (p / "solar_block" / "config" / "site_spec.yaml").exists()) / "solar_block"
 
 CHECKS = 0
-
+FAULT_CLASSES = ["hotspot", "dust", "shadow", "defect"]
 
 def ok(msg: str) -> None:
     """Record one passed check."""
@@ -24,6 +24,11 @@ def ok(msg: str) -> None:
 def fail(msg: str) -> None:
     """Print the failing check and exit non-zero."""
     print("❌", msg)
+    sys.exit(1)
+
+def abort(msg: str) -> None:
+    """Print one error line and stop with a failure exit code."""
+    print(f"❌ {msg}")
     sys.exit(1)
 
 
@@ -84,31 +89,44 @@ def main() -> None:
             fail(f"sampling interval for {name} is invalid")
     ok("sampling intervals valid for all 6 streams")
 
-    # --- 6) scenario events: ids, classes, panels, gate, times, overlaps ---
+    # --- 7) scenario events: ids, panels, gate, times, per-panel no overlap ---
     panels = set(baselines["baselines"])
     gate_id = site["block"]["gate"]["id"]
-    ids = set()
-    prev_end = 0
-    for ev in sorted(spec["scenarios"], key=lambda e: int(e["start_s"])):
+    events = spec["scenarios"]
+    if not events:
+        abort("scenarios list is empty")
+    seen_ids = set()
+    last_end = {}
+    intruder_end = 0
+    for ev in sorted(events, key=lambda e: int(e["start_s"])):
         eid = ev["id"]
-        if eid in ids:
-            fail(f"duplicate scenario id {eid}")
-        ids.add(eid)
+        if eid in seen_ids:
+            abort(f"duplicate scenario id: {eid}")
+        seen_ids.add(eid)
         cls = ev["class"]
-        if cls not in ("hotspot", "dust", "shadow", "defect", "intruder"):
-            fail(f"{eid}: unknown class {cls}")
-        s, d = int(ev["start_s"]), int(ev["duration_s"])
-        if s < 0 or d <= 0 or s + d > duration_s or s < prev_end:
-            fail(f"{eid}: invalid time window or overlap")
-        prev_end = s + d
+        if cls not in FAULT_CLASSES + ["intruder"]:
+            abort(f"{eid}: unknown class {cls}")
+        start_s, dur_s = int(ev["start_s"]), int(ev["duration_s"])
+        if start_s < 0 or dur_s <= 0 or start_s + dur_s > duration_s:
+            abort(f"{eid}: window outside the sim timeline")
         if not (0 < float(ev["severity"]) <= 1):
-            fail(f"{eid}: severity outside (0, 1]")
+            abort(f"{eid}: severity must be in (0, 1]")
         if cls == "intruder":
-            if ev.get("target") != gate_id or ev.get("object") not in ("person", "vehicle"):
-                fail(f"{eid}: invalid intruder target/object")
-        elif ev.get("panel") not in panels:
-            fail(f"{eid}: panel {ev.get('panel')} not in baselines")
-    ok(f"{len(spec['scenarios'])} scenario events valid (ids, panels, gate, times, no overlap)")
+            if start_s < intruder_end:
+                abort(f"{eid}: overlaps another intruder event")
+            intruder_end = start_s + dur_s
+            if ev.get("target") != gate_id:
+                abort(f"{eid}: intruder target must be the gate {gate_id}")
+            if ev.get("object") not in ("person", "vehicle"):
+                abort(f"{eid}: intruder object must be person or vehicle")
+        else:
+            pid = ev.get("panel")
+            if pid not in panels:
+                abort(f"{eid}: panel {pid} does not exist")
+            if start_s < last_end.get(pid, 0):
+                abort(f"{eid}: overlaps another event on the same panel {pid}")
+            last_end[pid] = start_s + dur_s
+    print(f"✔ {len(events)} scenario events valid (ids, panels, gate, times, per-panel no overlap)")
 
     # --- 7) fault signatures cover the 4 classes ---
     if sorted(spec["fault_signatures"]) != ["defect", "dust", "hotspot", "shadow"]:

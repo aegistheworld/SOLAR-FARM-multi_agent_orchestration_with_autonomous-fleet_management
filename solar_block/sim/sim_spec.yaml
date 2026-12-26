@@ -3,7 +3,7 @@
 
 sim_id: SOLAR-SIM-01
 site_id: SOLAR-BLK-01
-version: v0.6
+version: v0.9
 
 # The twin state this simulation is built against
 twin:
@@ -127,3 +127,77 @@ scenarios:
     start_s: 1500
     duration_s: 120
     severity: 1.0
+  - id: EV-006
+    class: hotspot
+    panel: P-0027
+    start_s: 650
+    duration_s: 350
+    severity: 0.5
+
+# Injected degradations — negative scenarios for HOLD-SAFE testing
+degradations:
+  - id: DG-001
+    class: sensor_dropout
+    sensor: TH-03
+    start_s: 900
+    duration_s: 300
+
+# Stream contract — one definition of every sensor stream (sim ⇄ real seam)
+stream_contract:
+  version: 1
+  world_frame: site_enu
+  streams:
+    thermal:
+      dir: thermal
+      index: index.jsonl
+      kind: frame
+      topic: /solar/sensors/thermal/{sensor}/image
+      msg_type: sensor_msgs/Image
+      encoding: 32FC1
+      units: degC
+      frame: sensor
+    rgb:
+      dir: rgb
+      index: index.jsonl
+      kind: frame
+      topic: /solar/sensors/rgb/{sensor}/image
+      msg_type: sensor_msgs/Image
+      encoding: rgb8
+      units: rgb8
+      frame: sensor
+    lidar:
+      dir: lidar
+      index: index.jsonl
+      kind: frame
+      topic: /solar/sensors/lidar/{sensor}/points
+      msg_type: sensor_msgs/PointCloud2
+      encoding: xyz_float32
+      units: m
+      frame: world
+    radar:
+      dir: radar
+      index: detections.jsonl
+      kind: json
+      topic: /solar/sensors/radar/{sensor}/detections
+      msg_type: std_msgs/String
+      encoding: json
+      units: m/deg/mps
+      frame: sensor
+    weather:
+      dir: weather
+      index: weather.jsonl
+      kind: json
+      topic: /solar/sensors/weather/{sensor}/reading
+      msg_type: std_msgs/String
+      encoding: json
+      units: see_channels
+      frame: sensor
+    inverter_telemetry:
+      dir: inverter
+      index: telemetry.jsonl
+      kind: json
+      topic: /solar/sensors/inverter/{sensor}/telemetry
+      msg_type: std_msgs/String
+      encoding: json
+      units: see_channels
+      frame: sensor

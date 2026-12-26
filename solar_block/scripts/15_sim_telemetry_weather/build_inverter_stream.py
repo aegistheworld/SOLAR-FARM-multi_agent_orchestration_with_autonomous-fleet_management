@@ -167,6 +167,8 @@ def main() -> None:
         "sensor": SENSOR,
         "channel_names": renderer.channels,
         "tick_count": len(rows),
+        "truth_hash": th.truth_file_hash(),
+        "dataset_fingerprint": th.dataset_fingerprint(sim_spec, sim_lock["hash"]),
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
     OUT_DIR.mkdir(parents=True, exist_ok=True)

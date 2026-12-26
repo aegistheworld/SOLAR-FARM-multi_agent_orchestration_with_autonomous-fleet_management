@@ -70,6 +70,17 @@ def site_spec_hash(spec: dict) -> str:
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
+def truth_file_hash() -> str:
+    """sha256 of sim/truth/truth.jsonl bytes — the exact truth these streams encode."""
+    return hashlib.sha256((ROOT / "sim" / "truth" / "truth.jsonl").read_bytes()).hexdigest()
+
+
+def dataset_fingerprint(sim_spec: dict, sim_hash: str) -> str:
+    """Short stable id of the dataset: sim spec hash + seed + window."""
+    body = f"{sim_hash}|{sim_spec['seed']}|{sim_spec['clock']['duration_s']}"
+    return hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
+
+
 def interp(curve: list, key: str, hour: float) -> float:
     """Piecewise-linear interpolation of a baseline field at an hour-of-day."""
     pts = sorted((parse_hour(p["hour"]), float(p[key])) for p in curve)
@@ -313,6 +324,8 @@ def main() -> None:
         "tick_s": clock.tick_s, "interval_s": interval,
         "cameras": renderer.cams, "ticks": [int(t) for t in ticks],
         "frame_count": len(frames),
+        "truth_hash": truth_file_hash(),
+        "dataset_fingerprint": dataset_fingerprint(sim_spec, sim_lock["hash"]),
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
     INDEX.write_text("\n".join([json.dumps(header)] + [json.dumps(x) for x in frames]) + "\n")

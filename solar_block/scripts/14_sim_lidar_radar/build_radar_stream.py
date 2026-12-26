@@ -171,6 +171,8 @@ def main() -> None:
         "clutter_count": len(renderer.clutter),
         "tick_count": len(rows),
         "intruder_ticks": intr_visible,
+        "truth_hash": th.truth_file_hash(),
+        "dataset_fingerprint": th.dataset_fingerprint(sim_spec, sim_lock["hash"]),
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
     OUT_DIR.mkdir(parents=True, exist_ok=True)

@@ -21,6 +21,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from datetime import datetime, timezone
 
 # --- project root: walk up until we find solar_block/config/site_spec.yaml ---
 ROOT = next(p for p in Path(__file__).resolve().parents
@@ -61,8 +62,10 @@ def verify_streams() -> dict:
     """Verify every stream file exists and its header matches the locks."""
     ctx = th.load_inputs()
     sim_lock, site_lock = ctx["sim_lock"], ctx["site_lock"]
+    sim_spec = ctx["sim_spec"]
+    files = {fam: (c["dir"], c["index"]) for fam, c in sim_spec["stream_contract"]["streams"].items()}
     summary = {}
-    for fam, (sub, fname) in STREAM_FILES.items():
+    for fam, (sub, fname) in files.items():
         p = OUT / sub / fname
         if not p.exists():
             abort(f"missing stream file: {p.relative_to(ROOT)}")
@@ -77,7 +80,7 @@ def verify_streams() -> dict:
         summary[fam] = len(objs) - 1
         print(f"✓ {fam}: {header.get('sensor', fname)} — {len(objs) - 1} records, hashes match")
     for fam in FRAME_STREAMS:
-        sub, fname = STREAM_FILES[fam]
+        sub, fname = files[fam]
         for rec in read_jsonl(OUT / sub / fname)[1:]:
             if not (OUT / rec["file"]).exists():
                 abort(f"missing frame file {rec['file']}")
@@ -90,17 +93,13 @@ def topic_token(sensor_id: str) -> str:
     return sensor_id.replace("-", "_")
 
 
-def topic_names(site_spec: dict) -> list:
-    """All sensor topic names, derived from the spec sensor ids."""
-    s = site_spec["sensors"]
-    out = []
-    out += [f"/solar/sensors/thermal/{topic_token(i)}/image" for i in s["thermal"]]
-    out += [f"/solar/sensors/rgb/{topic_token(i)}/image" for i in s["rgb"]]
-    out += [f"/solar/sensors/lidar/{topic_token(i)}/points" for i in s["lidar"]]
-    out += [f"/solar/sensors/radar/{topic_token(i)}/detections" for i in s["radar"]]
-    out += [f"/solar/sensors/weather/{topic_token(i)}/reading" for i in s["weather"]]
-    out += [f"/solar/sensors/inverter/{topic_token(i)}/telemetry" for i in s["inverter_telemetry"]]
-    return out
+def topic_names(site_spec: dict, sim_spec: dict) -> list:
+    """All sensor topic names — stream contract × the spec sensor ids."""
+    topics = []
+    for fam, c in sim_spec["stream_contract"]["streams"].items():
+        for sid in site_spec["sensors"][fam]:
+            topics.append(c["topic"].replace("{sensor}", topic_token(sid)))
+    return topics
 
 
 def stamp_seconds(clock, tick: int) -> float:
@@ -130,14 +129,30 @@ def run(speed: float) -> None:
 
     ctx = th.load_inputs()
     sim_spec, site_spec, clock = ctx["sim_spec"], ctx["site_spec"], ctx["clock"]
+    sc = sim_spec["stream_contract"]["streams"]
+    world_frame = sim_spec["stream_contract"]["world_frame"]
+    files = {fam: (c["dir"], c["index"]) for fam, c in sc.items()}
+
+    def idx(fam):
+        return OUT / files[fam][0] / files[fam][1]
+
+    # --- degradation windows from sim spec (sensor_dropout = emit nothing in window) ---
+    tick_s = clock.tick_s
+    drops = [(dg["sensor"], int(dg["start_s"]) // tick_s,
+              (int(dg["start_s"]) + int(dg["duration_s"])) // tick_s)
+             for dg in sim_spec.get("degradations", []) if dg.get("class") == "sensor_dropout"]
+
+    def dropped(sensor_id, tick):
+        """True when this sensor is inside a sensor_dropout window at this tick."""
+        return any(sensor_id == sid and a <= tick < b for sid, a, b in drops)
 
     # --- load the index files (small) ---
-    th_rows = read_jsonl(OUT / "thermal" / "index.jsonl")[1:]
-    rgb_rows = read_jsonl(OUT / "rgb" / "index.jsonl")[1:]
-    lid_rows = read_jsonl(OUT / "lidar" / "index.jsonl")[1:]
-    rad_rows = read_jsonl(OUT / "radar" / "detections.jsonl")[1:]
-    wx_rows = read_jsonl(OUT / "weather" / "weather.jsonl")[1:]
-    inv_rows = read_jsonl(OUT / "inverter" / "telemetry.jsonl")[1:]
+    th_rows = read_jsonl(idx("thermal"))[1:]
+    rgb_rows = read_jsonl(idx("rgb"))[1:]
+    lid_rows = read_jsonl(idx("lidar"))[1:]
+    rad_rows = read_jsonl(idx("radar"))[1:]
+    wx_rows = read_jsonl(idx("weather"))[1:]
+    inv_rows = read_jsonl(idx("inverter_telemetry"))[1:]
 
     th_by = _by_tick(th_rows)
     rgb_by = _by_tick(rgb_rows)
@@ -151,12 +166,27 @@ def run(speed: float) -> None:
     node = Node("solar_stream_publisher")
     clock_pub = node.create_publisher(Clock, "/clock", 10)
     s = site_spec["sensors"]
-    th_pubs = {i: node.create_publisher(Image, f"/solar/sensors/thermal/{topic_token(i)}/image", 10) for i in s["thermal"]}
-    rgb_pubs = {i: node.create_publisher(Image, f"/solar/sensors/rgb/{topic_token(i)}/image", 10) for i in s["rgb"]}
-    lid_pubs = {i: node.create_publisher(PointCloud2, f"/solar/sensors/lidar/{topic_token(i)}/points", 10) for i in s["lidar"]}
-    rad_pubs = {i: node.create_publisher(String, f"/solar/sensors/radar/{topic_token(i)}/detections", 10) for i in s["radar"]}
-    wx_pubs = {i: node.create_publisher(String, f"/solar/sensors/weather/{topic_token(i)}/reading", 10) for i in s["weather"]}
-    inv_pubs = {i: node.create_publisher(String, f"/solar/sensors/inverter/{topic_token(i)}/telemetry", 10) for i in s["inverter_telemetry"]}
+
+    def tpc(fam, sid):
+        return sc[fam]["topic"].replace("{sensor}", topic_token(sid))
+
+    th_pubs = {i: node.create_publisher(Image, tpc("thermal", i), 10) for i in s["thermal"]}
+    rgb_pubs = {i: node.create_publisher(Image, tpc("rgb", i), 10) for i in s["rgb"]}
+    lid_pubs = {i: node.create_publisher(PointCloud2, tpc("lidar", i), 10) for i in s["lidar"]}
+    rad_pubs = {i: node.create_publisher(String, tpc("radar", i), 10) for i in s["radar"]}
+    wx_pubs = {i: node.create_publisher(String, tpc("weather", i), 10) for i in s["weather"]}
+    inv_pubs = {i: node.create_publisher(String, tpc("inverter_telemetry", i), 10) for i in s["inverter_telemetry"]}
+
+    epoch_pub = node.create_publisher(String, "/solar/sim/epoch", 10)
+    fingerprint = th.dataset_fingerprint(sim_spec, ctx["sim_lock"]["hash"])
+    epoch_id = f"E-{fingerprint}-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
+    epoch_msg = json.dumps({
+        "epoch_id": epoch_id,
+        "dataset_fingerprint": fingerprint,
+        "truth_hash": th.truth_file_hash(),
+        "sim_id": sim_spec["sim_id"], "sim_version": sim_spec["version"],
+        "sim_spec_hash": ctx["sim_lock"]["hash"],
+    })
 
     # --- the replay loop: one iteration per sim tick ---
     t0 = time.monotonic()
@@ -170,15 +200,18 @@ def run(speed: float) -> None:
         sec = int(sec_f)
         stamp = Time(sec=sec, nanosec=int((sec_f - sec) * 1e9))
         clock_pub.publish(Clock(clock=stamp))
+        epoch_pub.publish(String(data=epoch_msg))
 
         # thermal frames
         for rec in th_by.get(tick, []):
+            if dropped(rec["camera"], tick):
+                continue
             arr = np.load(OUT / rec["file"]).astype(np.float32)
             msg = Image()
             msg.header.stamp = stamp
-            msg.header.frame_id = rec["camera"]
+            msg.header.frame_id = rec["camera"] if sc["thermal"]["frame"] == "sensor" else world_frame;
             msg.height, msg.width = arr.shape
-            msg.encoding = "32FC1"
+            msg.encoding = sc["thermal"]["encoding"]
             msg.is_bigendian = 0
             msg.step = arr.shape[1] * 4
             msg.data = arr.tobytes()
@@ -186,12 +219,14 @@ def run(speed: float) -> None:
 
         # rgb frames
         for rec in rgb_by.get(tick, []):
+            if dropped(rec["camera"], tick):
+                continue
             arr = np.load(OUT / rec["file"])
             msg = Image()
             msg.header.stamp = stamp
-            msg.header.frame_id = rec["camera"]
+            msg.header.frame_id = rec["camera"] if sc["rgb"]["frame"] == "sensor" else world_frame;
             msg.height, msg.width = arr.shape[:2]
-            msg.encoding = "rgb8"
+            msg.encoding = sc["rgb"]["encoding"]
             msg.is_bigendian = 0
             msg.step = arr.shape[1] * 3
             msg.data = arr.tobytes()
@@ -199,10 +234,12 @@ def run(speed: float) -> None:
 
         # lidar scans
         for rec in lid_by.get(tick, []):
+            if dropped(rec["sensor"], tick):
+                continue
             pts = np.load(OUT / rec["file"]).astype(np.float32)
             msg = PointCloud2()
             msg.header.stamp = stamp
-            msg.header.frame_id = "site_enu"
+            msg.header.frame_id = rec["sensor"] if sc["lidar"]["frame"] == "sensor" else world_frame
             msg.height = 1
             msg.width = int(pts.shape[0])
             msg.fields = [PointField(name="x", offset=0, datatype=7, count=1),
@@ -218,13 +255,16 @@ def run(speed: float) -> None:
         # json streams
         if tick in rad_by:
             for pid in s["radar"]:
-                rad_pubs[pid].publish(String(data=json.dumps(rad_by[tick])))
+                if not dropped(pid, tick):
+                    rad_pubs[pid].publish(String(data=json.dumps(rad_by[tick])))
         if tick in wx_by:
             for pid in s["weather"]:
-                wx_pubs[pid].publish(String(data=json.dumps(wx_by[tick])))
+                if not dropped(pid, tick):
+                    wx_pubs[pid].publish(String(data=json.dumps(wx_by[tick])))
         if tick in inv_by:
             for pid in s["inverter_telemetry"]:
-                inv_pubs[pid].publish(String(data=json.dumps(inv_by[tick])))
+                if not dropped(pid, tick):
+                    inv_pubs[pid].publish(String(data=json.dumps(inv_by[tick])))
 
         rclpy.spin_once(node, timeout_sec=0.0)
 

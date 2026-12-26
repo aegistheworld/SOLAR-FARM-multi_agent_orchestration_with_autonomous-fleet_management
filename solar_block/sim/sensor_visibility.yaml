@@ -1,0 +1,258 @@
+kind: sensor_visibility
+spec_version: v0.2
+spec_hash: d66a797d33a714451d7fda4ba056ba07aa0efe049b066d71bd0b941827a5d2aa
+sim_version: v0.9
+sim_spec_hash: 8e88ad2465d1e6ae02cde37a2a5d9420cbe43397fb833f55fe8f926dcc920a5f
+lidar:
+  LIDAR-01:
+    frame: LIDAR-01
+    rays: 11160
+    panels:
+      P-0001:
+        rays: 0
+        visible: false
+      P-0002:
+        rays: 0
+        visible: false
+      P-0003:
+        rays: 0
+        visible: false
+      P-0004:
+        rays: 2
+        visible: true
+      P-0005:
+        rays: 3
+        visible: true
+      P-0006:
+        rays: 0
+        visible: false
+      P-0007:
+        rays: 2
+        visible: true
+      P-0008:
+        rays: 3
+        visible: true
+      P-0009:
+        rays: 3
+        visible: true
+      P-0010:
+        rays: 3
+        visible: true
+      P-0011:
+        rays: 2
+        visible: true
+      P-0012:
+        rays: 2
+        visible: true
+      P-0013:
+        rays: 2
+        visible: true
+      P-0014:
+        rays: 2
+        visible: true
+      P-0015:
+        rays: 3
+        visible: true
+      P-0016:
+        rays: 1
+        visible: true
+      P-0017:
+        rays: 1
+        visible: true
+      P-0018:
+        rays: 1
+        visible: true
+      P-0019:
+        rays: 1
+        visible: true
+      P-0020:
+        rays: 3
+        visible: true
+      P-0021:
+        rays: 0
+        visible: false
+      P-0022:
+        rays: 0
+        visible: false
+      P-0023:
+        rays: 1
+        visible: true
+      P-0024:
+        rays: 1
+        visible: true
+      P-0025:
+        rays: 0
+        visible: false
+      P-0026:
+        rays: 1
+        visible: true
+      P-0027:
+        rays: 1
+        visible: true
+      P-0028:
+        rays: 1
+        visible: true
+      P-0029:
+        rays: 3
+        visible: true
+      P-0030:
+        rays: 3
+        visible: true
+      P-0031:
+        rays: 2
+        visible: true
+      P-0032:
+        rays: 2
+        visible: true
+      P-0033:
+        rays: 2
+        visible: true
+      P-0034:
+        rays: 3
+        visible: true
+      P-0035:
+        rays: 6
+        visible: true
+      P-0036:
+        rays: 0
+        visible: false
+      P-0037:
+        rays: 2
+        visible: true
+      P-0038:
+        rays: 3
+        visible: true
+      P-0039:
+        rays: 3
+        visible: true
+      P-0040:
+        rays: 3
+        visible: true
+    visible_count: 32
+radar:
+  RADAR-01:
+    frame: RADAR-01
+    grid: 3x3
+    panels:
+      P-0001:
+        fraction: 0.0
+        visible: false
+      P-0002:
+        fraction: 0.2222
+        visible: true
+      P-0003:
+        fraction: 0.8889
+        visible: true
+      P-0004:
+        fraction: 1.0
+        visible: true
+      P-0005:
+        fraction: 1.0
+        visible: true
+      P-0006:
+        fraction: 1.0
+        visible: true
+      P-0007:
+        fraction: 1.0
+        visible: true
+      P-0008:
+        fraction: 1.0
+        visible: true
+      P-0009:
+        fraction: 1.0
+        visible: true
+      P-0010:
+        fraction: 1.0
+        visible: true
+      P-0011:
+        fraction: 1.0
+        visible: true
+      P-0012:
+        fraction: 1.0
+        visible: true
+      P-0013:
+        fraction: 1.0
+        visible: true
+      P-0014:
+        fraction: 1.0
+        visible: true
+      P-0015:
+        fraction: 1.0
+        visible: true
+      P-0016:
+        fraction: 1.0
+        visible: true
+      P-0017:
+        fraction: 1.0
+        visible: true
+      P-0018:
+        fraction: 1.0
+        visible: true
+      P-0019:
+        fraction: 1.0
+        visible: true
+      P-0020:
+        fraction: 1.0
+        visible: true
+      P-0021:
+        fraction: 1.0
+        visible: true
+      P-0022:
+        fraction: 1.0
+        visible: true
+      P-0023:
+        fraction: 1.0
+        visible: true
+      P-0024:
+        fraction: 1.0
+        visible: true
+      P-0025:
+        fraction: 1.0
+        visible: true
+      P-0026:
+        fraction: 1.0
+        visible: true
+      P-0027:
+        fraction: 1.0
+        visible: true
+      P-0028:
+        fraction: 1.0
+        visible: true
+      P-0029:
+        fraction: 1.0
+        visible: true
+      P-0030:
+        fraction: 1.0
+        visible: true
+      P-0031:
+        fraction: 1.0
+        visible: true
+      P-0032:
+        fraction: 1.0
+        visible: true
+      P-0033:
+        fraction: 1.0
+        visible: true
+      P-0034:
+        fraction: 1.0
+        visible: true
+      P-0035:
+        fraction: 1.0
+        visible: true
+      P-0036:
+        fraction: 1.0
+        visible: true
+      P-0037:
+        fraction: 1.0
+        visible: true
+      P-0038:
+        fraction: 1.0
+        visible: true
+      P-0039:
+        fraction: 1.0
+        visible: true
+      P-0040:
+        fraction: 1.0
+        visible: true
+    visible_count: 39
+generated_at: '2026-12-26T17:05:05.430170+00:00'
