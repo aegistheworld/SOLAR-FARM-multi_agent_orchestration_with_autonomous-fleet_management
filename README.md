@@ -4,6 +4,8 @@
 
 One single system, a small set of nodes in one loop, running fully in simulation on one solar block — and the point is that both branches **do real work**, not just detect. Simulated thermal, RGB, LiDAR, inverter telemetry, and weather streams come in, get cleaned and time-synced at the edge, and perception turns them into understanding: hotspot detection, tracking, panel-ID association, fusion, and VLM classification of *hotspot vs dust vs shadow vs cell defect*. That updates a world model that knows every panel, its expected temperature curve, and its history. The agent sits on top, reasons about the fault, checks panel history and baseline, and decides what to actually do — and that decision splits into two branches of the same system. In the **non-robot branch**, the agent does real software work: it opens a work order in the O&M system, flags the string for shutdown through the inverter API, schedules a cleaning crew if it's dust, updates the panel's maintenance record, notifies the right human with the evidence, and logs everything — no human had to sit and watch. In the **robot branch**, the same agent, through the same safety gate, tasks a simulated ground rover to drive to that exact panel, take a close-up thermal confirmation, and then **physically act**: brush the dust off the panel and re-scan to verify the temperature dropped, or if it's a real fault, drive to the string combiner box and trip the disconnect to isolate the bad string — then record video evidence and feed the result back. Same detection, same world model, same agent, same tools — one policy toggle decides whether the dispatch goes to an API or to a robot. Every event, decision, and outcome flows back into the world model so it corrects its beliefs and learns. One loop, learned brain inside a deterministic safety envelope, both branches doing real work, running end-to-end in sim.
 
+![alt text](<samples/transform+sensor publish.png>)
+
 ### The ground everything stands on — the Spatial Twin (Main Step 1, done)
 
 The block is modelled as a locked, versioned, queryable **static twin**:
@@ -247,5 +249,3 @@ The twin is *what the site is supposed to be*. Live state (temperature, position
 ### 13. Physical sanity checks in the spec verify
 
 The lock stops changes, not a typo made on day one: row spacing vs array size, string panel count vs string capacity, gate width vs rover width — a small physical sanity check in the spec verify.
-
-![alt text](<samples/transform+sensor publish.png>)
