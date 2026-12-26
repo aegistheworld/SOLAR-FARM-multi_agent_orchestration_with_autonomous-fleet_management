@@ -99,7 +99,7 @@ def project(cam, intr, point, W, H):
     fwd = d[0] * forward[0] + d[1] * forward[1] + d[2] * forward[2]
     if fwd <= 0.0:
         return None
-    x = d[0] * left[0] + d[1] * left[1] + d[2] * left[2]
+    x = -(d[0] * left[0] + d[1] * left[1] + d[2] * left[2])   # camera right = -left (real camera view)
     y = d[0] * up[0] + d[1] * up[1] + d[2] * up[2]
     th = math.tan(math.radians(float(intr["hfov_deg"])) / 2.0)
     tv = math.tan(math.radians(float(intr["vfov_deg"])) / 2.0)

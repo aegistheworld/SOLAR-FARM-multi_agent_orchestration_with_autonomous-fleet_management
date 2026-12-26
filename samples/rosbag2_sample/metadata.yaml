@@ -1,0 +1,210 @@
+rosbag2_bagfile_information:
+  version: 9
+  storage_identifier: mcap
+  duration:
+    nanoseconds: 24253360000
+  starting_time:
+    nanoseconds_since_epoch: 1798278707219034000
+  message_count: 5881
+  topics_with_message_count:
+    - topic_metadata:
+        name: /clock
+        type: rosgraph_msgs/msg/Clock
+        serialization_format: cdr
+        offered_qos_profiles:
+          - history: keep_last
+            depth: 10
+            reliability: reliable
+            durability: volatile
+            deadline:
+              sec: 9223372036
+              nsec: 854775807
+            lifespan:
+              sec: 9223372036
+              nsec: 854775807
+            liveliness: automatic
+            liveliness_lease_duration:
+              sec: 9223372036
+              nsec: 854775807
+            avoid_ros_namespace_conventions: false
+        type_description_hash: RIHS01_692f7a66e93a3c83e71765d033b60349ba68023a8c689a79e48078bcb5c58564
+      message_count: 1448
+    - topic_metadata:
+        name: /solar/sensors/radar/RADAR_01/detections
+        type: std_msgs/msg/String
+        serialization_format: cdr
+        offered_qos_profiles:
+          - history: keep_last
+            depth: 10
+            reliability: reliable
+            durability: volatile
+            deadline:
+              sec: 9223372036
+              nsec: 854775807
+            lifespan:
+              sec: 9223372036
+              nsec: 854775807
+            liveliness: automatic
+            liveliness_lease_duration:
+              sec: 9223372036
+              nsec: 854775807
+            avoid_ros_namespace_conventions: false
+        type_description_hash: RIHS01_df668c740482bbd48fb39d76a70dfd4bd59db1288021743503259e948f6b1a18
+      message_count: 1453
+    - topic_metadata:
+        name: /solar/sensors/inverter/INV_01/telemetry
+        type: std_msgs/msg/String
+        serialization_format: cdr
+        offered_qos_profiles:
+          - history: keep_last
+            depth: 10
+            reliability: reliable
+            durability: volatile
+            deadline:
+              sec: 9223372036
+              nsec: 854775807
+            lifespan:
+              sec: 9223372036
+              nsec: 854775807
+            liveliness: automatic
+            liveliness_lease_duration:
+              sec: 9223372036
+              nsec: 854775807
+            avoid_ros_namespace_conventions: false
+        type_description_hash: RIHS01_df668c740482bbd48fb39d76a70dfd4bd59db1288021743503259e948f6b1a18
+      message_count: 1452
+    - topic_metadata:
+        name: /solar/sensors/lidar/LIDAR_01/points
+        type: sensor_msgs/msg/PointCloud2
+        serialization_format: cdr
+        offered_qos_profiles:
+          - history: keep_last
+            depth: 10
+            reliability: reliable
+            durability: volatile
+            deadline:
+              sec: 9223372036
+              nsec: 854775807
+            lifespan:
+              sec: 9223372036
+              nsec: 854775807
+            liveliness: automatic
+            liveliness_lease_duration:
+              sec: 9223372036
+              nsec: 854775807
+            avoid_ros_namespace_conventions: false
+        type_description_hash: RIHS01_9198cabf7da3796ae6fe19c4cb3bdd3525492988c70522628af5daa124bae2b5
+      message_count: 48
+    - topic_metadata:
+        name: /solar/sensors/thermal/TH_01/image
+        type: sensor_msgs/msg/Image
+        serialization_format: cdr
+        offered_qos_profiles:
+          - history: keep_last
+            depth: 10
+            reliability: reliable
+            durability: volatile
+            deadline:
+              sec: 9223372036
+              nsec: 854775807
+            lifespan:
+              sec: 9223372036
+              nsec: 854775807
+            liveliness: automatic
+            liveliness_lease_duration:
+              sec: 9223372036
+              nsec: 854775807
+            avoid_ros_namespace_conventions: false
+        type_description_hash: RIHS01_d31d41a9a4c4bc8eae9be757b0beed306564f7526c88ea6a4588fb9582527d47
+      message_count: 24
+    - topic_metadata:
+        name: /solar/sensors/weather/WX_01/reading
+        type: std_msgs/msg/String
+        serialization_format: cdr
+        offered_qos_profiles:
+          - history: keep_last
+            depth: 10
+            reliability: reliable
+            durability: volatile
+            deadline:
+              sec: 9223372036
+              nsec: 854775807
+            lifespan:
+              sec: 9223372036
+              nsec: 854775807
+            liveliness: automatic
+            liveliness_lease_duration:
+              sec: 9223372036
+              nsec: 854775807
+            avoid_ros_namespace_conventions: false
+        type_description_hash: RIHS01_df668c740482bbd48fb39d76a70dfd4bd59db1288021743503259e948f6b1a18
+      message_count: 1456
+  compression_format: ""
+  compression_mode: ""
+  relative_file_paths:
+    - 0_rosbag2_sample_2026_12_26-13_51_46.mcap
+    - 1_rosbag2_sample_2026_12_26-13_51_50.mcap
+    - 2_rosbag2_sample_2026_12_26-13_51_53.mcap
+    - 3_rosbag2_sample_2026_12_26-13_51_56.mcap
+    - 4_rosbag2_sample_2026_12_26-13_51_59.mcap
+    - 5_rosbag2_sample_2026_12_26-13_52_02.mcap
+    - 6_rosbag2_sample_2026_12_26-13_52_05.mcap
+    - 7_rosbag2_sample_2026_12_26-13_52_08.mcap
+    - 8_rosbag2_sample_2026_12_26-13_52_11.mcap
+  files:
+    - path: 0_rosbag2_sample_2026_12_26-13_51_46.mcap
+      starting_time:
+        nanoseconds_since_epoch: 1798278707219034000
+      duration:
+        nanoseconds: 2986173000
+      message_count: 717
+    - path: 1_rosbag2_sample_2026_12_26-13_51_50.mcap
+      starting_time:
+        nanoseconds_since_epoch: 1798278710222122000
+      duration:
+        nanoseconds: 2980603000
+      message_count: 729
+    - path: 2_rosbag2_sample_2026_12_26-13_51_53.mcap
+      starting_time:
+        nanoseconds_since_epoch: 1798278713224725000
+      duration:
+        nanoseconds: 2998214000
+      message_count: 733
+    - path: 3_rosbag2_sample_2026_12_26-13_51_56.mcap
+      starting_time:
+        nanoseconds_since_epoch: 1798278716239773000
+      duration:
+        nanoseconds: 2985222000
+      message_count: 729
+    - path: 4_rosbag2_sample_2026_12_26-13_51_59.mcap
+      starting_time:
+        nanoseconds_since_epoch: 1798278719240716000
+      duration:
+        nanoseconds: 2995079000
+      message_count: 733
+    - path: 5_rosbag2_sample_2026_12_26-13_52_02.mcap
+      starting_time:
+        nanoseconds_since_epoch: 1798278722258361000
+      duration:
+        nanoseconds: 2993422000
+      message_count: 733
+    - path: 6_rosbag2_sample_2026_12_26-13_52_05.mcap
+      starting_time:
+        nanoseconds_since_epoch: 1798278725274339000
+      duration:
+        nanoseconds: 2997828000
+      message_count: 732
+    - path: 7_rosbag2_sample_2026_12_26-13_52_08.mcap
+      starting_time:
+        nanoseconds_since_epoch: 1798278728293804000
+      duration:
+        nanoseconds: 2997937000
+      message_count: 732
+    - path: 8_rosbag2_sample_2026_12_26-13_52_11.mcap
+      starting_time:
+        nanoseconds_since_epoch: 1798278731303023000
+      duration:
+        nanoseconds: 169371000
+      message_count: 43
+  custom_data: ~
+  ros_distro: ""
